@@ -274,7 +274,10 @@
     <button class="iconbtn" onclick="go('home')" aria-label="Home">⌂</button>
     <h1>Settings</h1>
   </div>
-  <div class="section-label" style="margin-top:6px">Backup</div>
+  <div class="section-label" style="margin-top:6px">Cloud save</div>
+  <div id="cloudBox"></div>
+
+  <div class="section-label">Backup</div>
   <div class="actions">
     <button class="btn" onclick="exportData()">Copy backup</button>
     <button class="btn" onclick="toggleImport()">Restore backup</button>
@@ -380,8 +383,9 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="cloud.js?v=1.9.9"></script>
 <script>
-const APP_VERSION = '1.9.8';
+const APP_VERSION = '1.9.9';
 const KEY = 'myGolf.v1';
 
 const DEFAULT_CLUBS = [
@@ -407,6 +411,7 @@ function load(){
 function saveNow(showToast){
   try{
     localStorage.setItem(KEY, JSON.stringify({ ...state, savedAt: Date.now() }));
+    if(window.cloud) cloud.soon();
     if(showToast) toast('Saved ✓');
   }catch(e){ toast('Could not save'); }
 }
@@ -1014,6 +1019,11 @@ function statHit(body, cat, mine, shots){
 }
 
 /* ---------- Start ---------- */
+// Cloud save: yardages, games, altitude, green reads and swing speed
+window.cloud = RLCloud({ file:'rat-lab-golf.json', name:'Rat Lab Golf', box:'cloudBox', btn:'btn', primary:'primary', toast,
+  match: k => k === KEY || k.startsWith('pg_') || k === 'swingSpeed',
+  ignore: [/"lastScreen":"[^"]*",?/g, /"savedAt":\d+,?/g] });
+cloud.pull();
 document.getElementById('ver').textContent = 'Version ' + APP_VERSION;
 applyTheme();
 applyPin();

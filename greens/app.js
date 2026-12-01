@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.9.8';
+const VERSION = '1.9.9';
 const THISTLE = 844709839;
 
 const $ = (s, el = document) => el.querySelector(s);
