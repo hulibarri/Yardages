@@ -4,5 +4,10 @@
   "assets": {
     "directory": ".",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "routes": [
+    { "pattern": "caddie.ratlabgolf.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": false
 }
