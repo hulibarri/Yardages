@@ -10,16 +10,19 @@
 <meta name="apple-mobile-web-app-title" content="Rat Lab Caddie">
 <meta name="theme-color" content="#0f1a14">
 <title>Rat Lab Caddie</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1">
-<link rel="icon" href="favicon.png?v=2.1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.4">
+<link rel="icon" href="favicon.png?v=2.4">
 <style>
   :root{
     --bg:#0f1a14; --card:#18271e; --card2:#20342a; --line:#2c4537;
     --text:#ffffff; --muted:#9fb8a9; --accent:#4ade80; --accent2:#facc15; --danger:#f87171;
+    --on-accent:#04120a; --on-accent-sub:rgba(4,18,10,.72);
   }
   body.light{
-    --bg:#f4f6f3; --card:#ffffff; --card2:#eef2ec; --line:#d3dccf;
-    --text:#0b0f0c; --muted:#4b5b50; --accent:#15803d; --accent2:#a16207; --danger:#b91c1c;
+    /* Cream "Bone & Ink" theme (Batch 01) */
+    --bg:#f8f0df; --card:#fff9ed; --card2:#f1e4cc; --line:#aa9275;
+    --text:#191512; --muted:#665748; --accent:#c92520; --accent2:#875300; --danger:#b91c1c;
+    --on-accent:#fff9ed; --on-accent-sub:rgba(255,249,237,.82);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);
@@ -35,18 +38,28 @@
   .iconbtn{min-width:44px;height:44px;border-radius:12px;background:var(--card);
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
     font-size:15px;font-weight:700;padding:0 12px}
-  .iconbtn.on{background:var(--accent);color:#04120a;border-color:var(--accent)}
+  .iconbtn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 
   /* Home */
-  .home-title{text-align:center;margin:48px 0 32px}
-  .home-title .logo{display:block;width:140px;height:140px;margin:0 auto 16px;border-radius:50%;object-fit:cover;
-    background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-  .home-title h1{font-size:34px;margin:0;font-weight:800;letter-spacing:-.5px}
-  .menu-btn{display:flex;align-items:center;gap:16px;width:100%;height:84px;padding:0 20px;margin-bottom:14px;
-    border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:left}
-  .menu-btn:active{background:var(--card2)}
-  .menu-btn .ic{width:48px;height:48px;border-radius:14px;background:var(--bg);display:flex;align-items:center;
-    justify-content:center;font-size:24px;flex:none}
+  .home-title{text-align:center;margin:28px 0 26px}
+  .home-title .logo{display:block;width:170px;height:170px;margin:0 auto 6px;object-fit:contain}
+  .home-title h1{margin:0;line-height:0}
+  .home-title .wordmark{display:inline-block;width:min(300px,82%);height:auto;aspect-ratio:4/1}
+  .menu-btn{display:flex;align-items:center;gap:12px;width:100%;height:84px;padding:0 20px 0 8px;margin-bottom:14px;
+    border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .12s ease}
+  .menu-btn:active{background:var(--card2);transform:scale(.98)}
+  .menu-btn .ic{width:72px;height:72px;display:flex;align-items:center;justify-content:center;flex:none}
+  .menu-btn .ic img{width:100%;height:100%;object-fit:contain;display:block}
+  body.light.home-bg{background:var(--bg) url(art/bg/bg-tile-light.webp?v=2.4) 0 0/512px 512px repeat}
+  @media (prefers-reduced-motion:reduce){.menu-btn{transition:none}.menu-btn:active{transform:none}}
+  /* What's new */
+  .wn{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.5)}
+  .wn.show{display:flex}
+  .wn .box{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px 18px}
+  .wn h2{margin:0 0 2px;font-size:22px;font-weight:800}
+  .wn .v{color:var(--muted);font-size:14px;font-weight:600}
+  .wn ul{margin:14px 0 18px;padding-left:20px;line-height:1.5;font-size:16px}
+  .wn .btn{width:100%}
   .menu-btn .t{flex:1;font-size:24px;font-weight:700}
   .menu-btn .chev{font-size:30px;color:var(--accent);font-weight:600}
 
@@ -80,7 +93,7 @@
   .moves button{height:22px;width:32px;color:var(--muted);font-size:13px}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
   .btn{padding:15px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:16px;text-align:center}
-  .btn.primary{background:var(--accent);color:#04120a;border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .btn.full{grid-column:1/-1}
   .section-label{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin:26px 0 8px}
   .hint{color:var(--muted);font-size:14px;line-height:1.4;margin:8px 0 0}
@@ -88,7 +101,7 @@
     background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 
   .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
-    background:var(--accent);color:#04120a;font-weight:700;padding:12px 20px;border-radius:999px;opacity:0;
+    background:var(--accent);color:var(--on-accent);font-weight:700;padding:12px 20px;border-radius:999px;opacity:0;
     transition:.25s;pointer-events:none;z-index:9}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .pin-banner{display:none;background:var(--card2);border:1px solid var(--line);color:var(--muted);
@@ -112,8 +125,8 @@
   .cat-btn .t small{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
   .cat-btn .best{text-align:right;font-size:13px;color:var(--muted)}
   .cat-btn .best b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
-  .resume{background:var(--accent);color:#04120a;border-color:var(--accent)}
-  .resume .t small{color:#0b3a1d}
+  .resume{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .resume .t small{color:var(--on-accent-sub)}
   .target{text-align:center;margin:4px 0 6px}
   .target .lbl{color:var(--muted);font-size:15px;font-weight:600}
   .target .num{font-size:96px;font-weight:800;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}
@@ -126,7 +139,7 @@
   .axis .h{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
   .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
   .seg button{padding:13px 4px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:16px}
-  .seg button.sel{background:var(--accent);color:#04120a;border-color:var(--accent)}
+  .seg button.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .stepper{display:flex;align-items:center;gap:8px;margin-top:10px}
   .stepper button{width:56px;height:52px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:26px;font-weight:700}
   .stepper input{flex:1;text-align:center;font-size:26px;font-weight:800;height:52px}
@@ -134,7 +147,7 @@
   .stepper.off{opacity:.3;pointer-events:none}
   .trio{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px}
   .trio button{height:60px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:18px}
-  .trio button.sel{background:var(--accent);color:#04120a;border-color:var(--accent)}
+  .trio button.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .trio button.need{border-color:var(--accent2);box-shadow:0 0 0 2px var(--accent2) inset}
   .trio input{height:60px;text-align:center;font-size:30px;font-weight:800;padding:0}
   .trio input::placeholder{color:var(--line)}
@@ -162,7 +175,7 @@
   /* ---------- History stats ---------- */
   .rangeseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
   .rangeseg button{padding:10px 2px;border-radius:10px;font-weight:700;font-size:15px;color:var(--muted)}
-  .rangeseg button.sel{background:var(--accent);color:#04120a}
+  .rangeseg button.sel{background:var(--accent);color:var(--on-accent)}
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
   .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
   .tile .v{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -203,20 +216,20 @@
 <!-- HOME -->
 <section class="screen" id="home">
   <div class="home-title">
-    <img class="logo" alt="Rat Lab Caddie" src="logo.png?v=2.1">
-    <h1>Rat Lab Caddie</h1>
+    <img class="logo" alt="" src="art/brand/logo-hero.webp?v=2.4" width="170" height="170">
+    <h1><img class="wordmark" alt="Rat Lab Caddie" src="art/brand/wordmark.webp?v=2.4" width="300" height="75"></h1>
   </div>
   <button class="menu-btn" onclick="go('yardages')">
-    <span class="ic">📏</span><span class="t">Yardages</span><span class="chev">›</span>
+    <span class="ic"><img alt="" src="art/icons/menu-yardages.webp?v=2.4"></span><span class="t">Yardages</span><span class="chev">›</span>
   </button>
   <button class="menu-btn" onclick="go('games')">
-    <span class="ic">🎯</span><span class="t">Games</span><span class="chev">›</span>
+    <span class="ic"><img alt="" src="art/icons/menu-games.webp?v=2.4"></span><span class="t">Games</span><span class="chev">›</span>
   </button>
   <button class="menu-btn" onclick="location.replace('swing.html?v='+APP_VERSION)">
-    <span class="ic">🎥</span><span class="t">Camera</span><span class="chev">›</span>
+    <span class="ic"><img alt="" src="art/icons/menu-camera.webp?v=2.4"></span><span class="t">Camera</span><span class="chev">›</span>
   </button>
   <button class="menu-btn" onclick="go('settings')">
-    <span class="ic">⚙️</span><span class="t">Settings</span><span class="chev">›</span>
+    <span class="ic"><img alt="" src="art/icons/menu-settings.webp?v=2.4"></span><span class="t">Settings</span><span class="chev">›</span>
   </button>
 </section>
 
@@ -381,9 +394,26 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="cloud.js?v=2.3"></script>
+<div class="wn" id="whatsNew" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+  <div class="box">
+    <h2 id="wnTitle">What's new</h2>
+    <div class="v" id="wnVer"></div>
+    <ul id="wnList"></ul>
+    <button class="btn primary" onclick="closeWhatsNew()">Got it</button>
+  </div>
+</div>
+
+<script src="cloud.js?v=2.4"></script>
 <script>
-const APP_VERSION = '2.3';
+const APP_VERSION = '2.4';
+const WHATS_NEW = {
+  '2.4': [
+    'Meet the new Rat Lab Caddie mascot and logo.',
+    'New menu art on the home screen.',
+    'New cream look: switch to it with Light / Dark in Settings.',
+    'New app icon. To see it on your home screen, remove the app and add it again.'
+  ]
+};
 const KEY = 'myGolf.v1';
 
 const DEFAULT_CLUBS = [
@@ -423,6 +453,7 @@ function toast(msg){
 /* ---------- Navigation ---------- */
 function go(id, keep){
   state.lastScreen = id; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  document.body.classList.toggle('home-bg', id === 'home');
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   if(id === 'yardages') renderGrid();
   if(id === 'edit') renderEdit();
@@ -455,7 +486,9 @@ function toggleTheme(){
 }
 function applyTheme(){
   document.body.classList.toggle('light', state.theme === 'light');
-  document.querySelector('meta[name=theme-color]').content = state.theme === 'light' ? '#f4f6f3' : '#0f1a14';
+  document.querySelector('meta[name=theme-color]').content = state.theme === 'light' ? '#f8f0df' : '#0f1a14';
+  // Dark status-bar text on the cream theme (takes effect the next time the home-screen app opens)
+  document.querySelector('meta[name=apple-mobile-web-app-status-bar-style]').content = state.theme === 'light' ? 'default' : 'black-translucent';
 }
 
 /* ---------- Yardage display ---------- */
@@ -662,6 +695,21 @@ function importData(){
     saveNow(true); renderEdit();
     document.getElementById('importBox').style.display = 'none';
   }catch(e){ toast('That backup code didn’t work'); }
+}
+
+/* ---------- What's new (once per version, kept on this device only) ---------- */
+const SEEN_KEY = 'caddie.seenVersion';
+function maybeWhatsNew(){
+  let seen = null; try{ seen = localStorage.getItem(SEEN_KEY); }catch(e){}
+  const notes = WHATS_NEW[APP_VERSION];
+  if(seen === APP_VERSION || !notes) return;
+  document.getElementById('wnVer').textContent = 'Version ' + APP_VERSION;
+  document.getElementById('wnList').innerHTML = notes.map(n => '<li>' + esc(n) + '</li>').join('');
+  document.getElementById('whatsNew').classList.add('show');
+}
+function closeWhatsNew(){
+  document.getElementById('whatsNew').classList.remove('show');
+  try{ localStorage.setItem(SEEN_KEY, APP_VERSION); }catch(e){}
 }
 
 /* ---------- Update ---------- */
@@ -1031,6 +1079,7 @@ if(state.current && state.lastScreen === 'play') go('play');
 else go(state.pinned ? 'yardages' : 'home');
 // Altitude on? Refresh elevation each time the app opens (you may be at a different course)
 if(state.alt.on) updateAltitude();
+maybeWhatsNew();
 document.addEventListener('visibilitychange', () => {
   if(!document.hidden && state.alt.on && Date.now() - state.alt.at > 30*60*1000) updateAltitude();
 });

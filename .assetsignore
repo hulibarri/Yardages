@@ -4,3 +4,5 @@ wrangler.jsonc
 .assetsignore
 node_modules
 .wrangler
+design-src
+art/brand/app-icon-1024.png
