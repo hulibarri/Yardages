@@ -288,16 +288,6 @@
   <div class="section-label" style="margin-top:6px">Cloud save</div>
   <div id="cloudBox"></div>
 
-  <div class="section-label">Backup</div>
-  <div class="actions">
-    <button class="btn" onclick="exportData()">Copy backup</button>
-    <button class="btn" onclick="toggleImport()">Restore backup</button>
-  </div>
-  <div id="importBox" style="display:none">
-    <textarea id="importText" placeholder="Paste your backup code here"></textarea>
-    <button class="btn primary" style="width:100%;margin-top:8px" onclick="importData()">Restore</button>
-  </div>
-  <p class="hint">Everything saves on this phone automatically. A backup lets you move your yardages and game history to a new phone or browser.</p>
 
   <div class="section-label">App</div>
   <div class="actions">
@@ -403,10 +393,13 @@
   </div>
 </div>
 
-<script src="cloud.js?v=2.4"></script>
+<script src="cloud.js?v=2.5"></script>
 <script>
-const APP_VERSION = '2.4';
+const APP_VERSION = '2.5';
 const WHATS_NEW = {
+  '2.5': [
+    'Settings is simpler: the manual Backup section is gone. Cloud save keeps your yardages and game history safe automatically.'
+  ],
   '2.4': [
     'Meet the new Rat Lab Caddie mascot and logo.',
     'New menu art on the home screen.',
@@ -665,36 +658,6 @@ function move(i, d){
 function sortByDistance(){
   state.clubs.sort((a,b) => (parseInt(b.full)||-1) - (parseInt(a.full)||-1));
   saveNow(false); renderEdit(); toast('Sorted longest → shortest');
-}
-
-/* ---------- Backup ---------- */
-function exportData(){
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify({ clubs: state.clubs, rounds: state.rounds||[], alt: state.alt }))));
-  const done = () => toast('Backup copied — paste it in Notes');
-  if(navigator.clipboard) navigator.clipboard.writeText(code).then(done, () => showCode(code));
-  else showCode(code);
-}
-function showCode(code){
-  document.getElementById('importBox').style.display = 'block';
-  document.getElementById('importText').value = code;
-  toast('Copy the code below');
-}
-function toggleImport(){
-  const b = document.getElementById('importBox');
-  b.style.display = b.style.display === 'none' ? 'block' : 'none';
-}
-function importData(){
-  try{
-    const txt = document.getElementById('importText').value.trim();
-    const data = JSON.parse(decodeURIComponent(escape(atob(txt))));
-    if(!Array.isArray(data.clubs)) throw 0;
-    if(!window.confirm('Replace your current clubs with this backup?')) return;
-    state.clubs = data.clubs.map(c => ({ id: uid(), name: c.name||'', full: c.full||'', tq: c.tq||'', half: c.half||'' }));
-    if(Array.isArray(data.rounds)) state.rounds = data.rounds;
-    if(data.alt) state.alt = { ...DEFAULT_ALT, ...data.alt };
-    saveNow(true); renderEdit();
-    document.getElementById('importBox').style.display = 'none';
-  }catch(e){ toast('That backup code didn’t work'); }
 }
 
 /* ---------- What's new (once per version, kept on this device only) ---------- */
