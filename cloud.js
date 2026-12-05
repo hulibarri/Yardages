@@ -1,5 +1,5 @@
 /* Rat Lab Cloud Save
-   Saves this app's data (chosen localStorage keys) to the private repo hulibarri/Rat-lab-saves.
+   Saves this app's data to the Rat Lab save service (saves.ratlabgolf.com, Cloudflare D1).
    The GitHub key lives only on this device (localStorage 'ratlab.cloud.key'), shared by every
    Rat Lab app opened from the same place. Never put a key in this file. */
 (function () {
@@ -34,13 +34,13 @@
 
     function gh(path, opt) {
       opt = opt || {};
-      return fetch('https://api.github.com/repos/' + REPO + path, Object.assign({ cache: 'no-store' }, opt, {
+      return fetch('https://saves.ratlabgolf.com/repos/' + REPO + path, Object.assign({ cache: 'no-store' }, opt, {
         headers: { Authorization: 'Bearer ' + key(), Accept: 'application/vnd.github+json' }
       }));
     }
     const emsg = st => st === 401 ? 'Key expired or wrong. Paste a new one.'
       : (st === 404 || st === 403) ? "This key can't reach Rat-lab-saves."
-      : 'Offline or GitHub busy. Will retry.';
+      : 'Offline or save server busy. Will retry.';
 
     async function get() {
       const r = await gh('/contents/' + cfg.file);
@@ -108,7 +108,7 @@
       const box = document.getElementById(cfg.box); if (!box) return;
       const b = cfg.btn || '', pr = cfg.primary || '', at = +(g(P + 'at') || 0);
       if (!key()) {
-        box.innerHTML = `<p class="hint" style="margin-top:0">Saves your data to your private Rat-lab-saves repo on GitHub, so nothing is lost if Safari clears or you switch phones. Copy your key, then tap Paste key.</p>
+        box.innerHTML = `<p class="hint" style="margin-top:0">Saves your data to your private Rat Lab cloud, so nothing is lost if Safari clears or you switch phones. Copy your key, then tap Paste key.</p>
           <button class="${b} ${pr}" data-rlc="paste" style="width:100%;margin-top:10px">Paste key</button>
           <div style="display:flex;gap:8px;margin-top:10px"><input data-rlc="in" type="password" autocomplete="off" placeholder="or paste it here" style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font-size:16px"><button class="${b}" data-rlc="typed">Save</button></div>`;
       } else {
@@ -125,7 +125,7 @@
       if (a === 'typed') connect(box.querySelector('[data-rlc=in]').value);
       if (a === 'now') sync().then(() => tell(err || 'Saved to cloud'));
       if (a === 'load') loadNow();
-      if (a === 'off' && confirm('Remove the key from this phone? Your cloud save stays on GitHub.')) { s(KK, null); ui(); }
+      if (a === 'off' && confirm('Remove the key from this phone? Your cloud save stays safe online.')) { s(KK, null); ui(); }
     });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && key() && (timer || dirty())) sync(); });
     return { soon, sync, pull, ui };
