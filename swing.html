@@ -5,27 +5,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0f1a14">
+<meta name="theme-color" content="#0b0a08">
 <title>Camera · Rat Lab Caddie</title>
 <meta name="apple-mobile-web-app-title" content="Rat Lab Caddie">
-<link rel="icon" href="favicon.png?v=2.4">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.4">
+<link rel="icon" type="image/png" href="favicon.png?v=2.6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.6">
 <style>
   :root{
-    --bg:#0f1a14; --panel:#17261d; --line:#24372b; --text:#eef3ef; --dim:#8fa597;
-    --accent:#4ade80; --danger:#ff6b5e;
+    --bg:#0b0a08; --panel:#15130f; --line:#2e2922; --text:#fff3d0; --dim:#c0b59e;
+    --accent:#e92329; --danger:#e92329;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
   body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
-  header h1{font-size:18px;margin:0;letter-spacing:.3px}
+  header h1{font:600 20px Archivo,"Arial Narrow",sans-serif;margin:0;letter-spacing:.02em}
   header h1 span{color:var(--accent)}
   button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);
     border-radius:12px;padding:10px 12px;cursor:pointer;touch-action:manipulation}
   button:active{transform:scale(.97)}
-  button.on{background:var(--accent);color:#0b140e;border-color:var(--accent);font-weight:600}
+  button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
   .hidden{display:none!important}
   main{flex:1;display:flex;flex-direction:column;min-height:0}
 
@@ -33,7 +36,7 @@
   #home{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px}
   #home p{color:var(--dim);text-align:center;margin:0 0 10px;line-height:1.4}
   .big{font-size:18px;padding:20px;border-radius:16px;font-weight:600}
-  .big.primary{background:var(--accent);color:#0b140e;border:none}
+  .big.primary{background:var(--accent);color:#fff;border:none}
 
   /* Stage */
   #stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
@@ -75,7 +78,7 @@
 </head>
 <body>
 <header>
-  <div style="display:flex;align-items:center;gap:10px"><button onclick="location.replace('index.html')" aria-label="Home">⌂</button><h1>Camera</h1></div>
+  <div style="display:flex;align-items:center;gap:10px"><button class="homebtn" onclick="location.replace('index.html')" aria-label="Home" style="padding:0;border:0;background:none;width:44px;height:44px;border-radius:50%"><img alt="" src="art/brand/caddie-badge.webp?v=2.6" width="40" height="40" style="display:block;margin:auto"></button><h1>Camera</h1></div>
   <button id="newBtn" class="hidden">New</button>
 </header>
 

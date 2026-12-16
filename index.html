@@ -8,25 +8,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Rat Lab Caddie">
-<meta name="theme-color" content="#0f1a14">
+<meta name="theme-color" content="#0b0a08">
 <title>Rat Lab Caddie</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.4">
-<link rel="icon" href="favicon.png?v=2.4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.6">
+<link rel="icon" type="image/png" href="favicon.png?v=2.6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0f1a14; --card:#18271e; --card2:#20342a; --line:#2c4537;
-    --text:#ffffff; --muted:#9fb8a9; --accent:#4ade80; --accent2:#facc15; --danger:#f87171;
-    --on-accent:#04120a; --on-accent-sub:rgba(4,18,10,.72);
-  }
-  body.light{
-    /* Cream "Bone & Ink" theme (Batch 01) */
-    --bg:#f8f0df; --card:#fff9ed; --card2:#f1e4cc; --line:#aa9275;
-    --text:#191512; --muted:#665748; --accent:#c92520; --accent2:#875300; --danger:#b91c1c;
-    --on-accent:#fff9ed; --on-accent-sub:rgba(255,249,237,.82);
+    /* RatLab palette, shared with RatLab Gallery */
+    --bg:#0b0a08; --card:#15130f; --card2:#1e1b16; --line:#2e2922; --line2:#51493b;
+    --text:#fff3d0; --muted:#c0b59e; --accent:#e92329; --accent2:#f5c542; --danger:#ff494a;
+    --on-accent:#ffffff; --on-accent-sub:rgba(255,255,255,.8);
+    --display:Archivo,"Arial Narrow",sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
   body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .screen{display:none;max-width:720px;margin:0 auto;padding:16px 14px 40px}
@@ -34,40 +33,44 @@
 
   /* Header */
   .bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-  .bar h1{flex:1;margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
+  .bar h1{flex:1;margin:0;font:600 25px/1.1 var(--display);letter-spacing:.01em}
   .iconbtn{min-width:44px;height:44px;border-radius:12px;background:var(--card);
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
     font-size:15px;font-weight:700;padding:0 12px}
   .iconbtn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .iconbtn.homebtn{padding:0;width:44px;border-radius:50%;background:none;border:0}
+  .iconbtn.homebtn img{width:40px;height:40px;display:block}
 
   /* Home */
-  .home-title{text-align:center;margin:28px 0 26px}
-  .home-title .logo{display:block;width:170px;height:170px;margin:0 auto 6px;object-fit:contain}
-  .home-title h1{margin:0;line-height:0}
-  .home-title .wordmark{display:inline-block;width:min(300px,82%);height:auto;aspect-ratio:4/1}
+  .home-title{text-align:center;margin:26px 0 28px}
+  .home-title .logo{display:block;width:min(240px,64vw);height:auto;aspect-ratio:1;margin:0 auto}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .menu-btn{display:flex;align-items:center;gap:12px;width:100%;height:84px;padding:0 20px 0 8px;margin-bottom:14px;
-    border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .12s ease}
+    border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .12s ease,border-color .12s}
   .menu-btn:active{background:var(--card2);transform:scale(.98)}
-  .menu-btn .ic{width:72px;height:72px;display:flex;align-items:center;justify-content:center;flex:none}
-  .menu-btn .ic img{width:100%;height:100%;object-fit:contain;display:block}
-  body.light.home-bg{background:var(--bg) url(art/bg/bg-tile-light.webp?v=2.4) 0 0/512px 512px repeat}
+  .menu-btn{padding-left:14px;gap:16px}
+  .menu-btn:hover{border-color:var(--line2)}
+  .menu-btn .ic{width:54px;height:54px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex:none;color:var(--text)}
+  .menu-btn .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   @media (prefers-reduced-motion:reduce){.menu-btn{transition:none}.menu-btn:active{transform:none}}
   /* What's new */
   .wn{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.5)}
   .wn.show{display:flex}
-  .wn .box{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px 18px}
-  .wn h2{margin:0 0 2px;font-size:22px;font-weight:800}
+  .wn .box{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:22px 20px 18px;text-align:left}
+  .wn .wnlogo{display:block;width:76px;height:76px;margin:0 auto 12px}
+  .wn h2{margin:0 0 2px;font:600 24px var(--display)}
   .wn .v{color:var(--muted);font-size:14px;font-weight:600}
   .wn ul{margin:14px 0 18px;padding-left:20px;line-height:1.5;font-size:16px}
   .wn .btn{width:100%}
-  .menu-btn .t{flex:1;font-size:24px;font-weight:700}
+  .menu-btn .t{flex:1;font:600 22px var(--display);text-transform:uppercase;letter-spacing:.08em}
   .menu-btn .chev{font-size:30px;color:var(--accent);font-weight:600}
 
   /* Yardage cards */
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .club{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;
+  .club{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;
     display:flex;flex-direction:column;min-height:120px}
-  .club .name{font-size:19px;font-weight:700;color:var(--muted);letter-spacing:.2px}
+  .club .name{font:600 18px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
   .club .full{font-size:56px;font-weight:800;line-height:1;margin-top:6px;letter-spacing:-1.5px;
     font-variant-numeric:tabular-nums}
   .club .full small{font-size:16px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
@@ -75,7 +78,7 @@
   .club .partials{margin-top:auto;padding-top:8px;display:flex;gap:12px;font-size:15px;color:var(--muted);
     font-variant-numeric:tabular-nums}
   .club .partials b{color:var(--text);font-weight:700}
-  .club.wedge{background:var(--card2)}
+  .club.wedge{background:var(--card2);border-color:var(--line2)}
   .empty-msg{text-align:center;color:var(--muted);padding:40px 10px;font-size:17px}
 
   /* Edit */
@@ -92,10 +95,11 @@
   .moves{display:flex;flex-direction:column}
   .moves button{height:22px;width:32px;color:var(--muted);font-size:13px}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-  .btn{padding:15px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:16px;text-align:center}
+  .btn{padding:15px;border-radius:10px;background:var(--card);border:1px solid var(--line);font:600 15px var(--display);
+    text-transform:uppercase;letter-spacing:.1em;text-align:center}
   .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .btn.full{grid-column:1/-1}
-  .section-label{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin:26px 0 8px}
+  .section-label{color:var(--muted);font:600 13px var(--display);text-transform:uppercase;letter-spacing:.14em;margin:26px 0 8px}
   .hint{color:var(--muted);font-size:14px;line-height:1.4;margin:8px 0 0}
   textarea{width:100%;min-height:90px;font:13px ui-monospace,Menlo,monospace;color:var(--text);
     background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
@@ -119,9 +123,9 @@
   .setrow label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
 
   /* ---------- Games ---------- */
-  .cat-btn{display:flex;align-items:center;width:100%;padding:22px 20px;margin-bottom:12px;border-radius:18px;
+  .cat-btn{display:flex;align-items:center;width:100%;padding:22px 20px;margin-bottom:12px;border-radius:12px;
     background:var(--card);border:1px solid var(--line);text-align:left}
-  .cat-btn .t{flex:1;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+  .cat-btn .t{flex:1;font:600 27px var(--display);font-variant-numeric:tabular-nums}
   .cat-btn .t small{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
   .cat-btn .best{text-align:right;font-size:13px;color:var(--muted)}
   .cat-btn .best b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -136,7 +140,7 @@
   .progress{height:6px;background:var(--card);border-radius:3px;overflow:hidden;margin:0 0 10px}
   .progress div{height:100%;background:var(--accent);transition:width .2s}
   .axis{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
-  .axis .h{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+  .axis .h{font:600 13px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin-bottom:8px}
   .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
   .seg button{padding:13px 4px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:16px}
   .seg button.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -179,7 +183,7 @@
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
   .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
   .tile .v{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-  .tile .k{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+  .tile .k{font:600 12px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:2px}
   .tile.hi .v{color:var(--accent)}
   .stats-toggle{display:flex;align-items:center;width:100%;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:17px}
   .stats-toggle span{flex:1;text-align:left}
@@ -190,7 +194,7 @@
   .statbox{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;margin-top:-10px;padding:20px 14px 14px}
   .chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
   .chips button{flex:1;white-space:nowrap;padding:8px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--muted)}
-  .chips button.sel{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .chips button.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .stat-note{font-size:14px;color:var(--muted);line-height:1.45;margin-top:10px}
   .stat-note b{color:var(--text)}
   .hbar{display:grid;grid-template-columns:78px 1fr 64px;align-items:center;gap:10px;margin:9px 0;font-variant-numeric:tabular-nums}
@@ -216,27 +220,27 @@
 <!-- HOME -->
 <section class="screen" id="home">
   <div class="home-title">
-    <img class="logo" alt="" src="art/brand/logo-hero.webp?v=2.4" width="170" height="170">
-    <h1><img class="wordmark" alt="Rat Lab Caddie" src="art/brand/wordmark.webp?v=2.4" width="300" height="75"></h1>
+    <img class="logo" alt="" src="art/brand/caddie-logo.webp?v=2.6" width="240" height="240">
+    <h1 class="sr">RatLab Caddie</h1>
   </div>
   <button class="menu-btn" onclick="go('yardages')">
-    <span class="ic"><img alt="" src="art/icons/menu-yardages.webp?v=2.4"></span><span class="t">Yardages</span><span class="chev">›</span>
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 21V3.5"/><path d="M6 4l11 4.2L6 12.4"/><path d="M2.5 21h19"/><path d="M10 17.5h3M15 17.5h3"/></svg></span><span class="t">Yardages</span><span class="chev">›</span>
   </button>
   <button class="menu-btn" onclick="go('games')">
-    <span class="ic"><img alt="" src="art/icons/menu-games.webp?v=2.4"></span><span class="t">Games</span><span class="chev">›</span>
+    <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><span class="t">Games</span><span class="chev">›</span>
   </button>
   <button class="menu-btn" onclick="location.replace('swing.html?v='+APP_VERSION)">
-    <span class="ic"><img alt="" src="art/icons/menu-camera.webp?v=2.4"></span><span class="t">Camera</span><span class="chev">›</span>
+    <span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.2"/><path d="M15.5 10.5l6-3.2v9.4l-6-3.2"/><circle cx="7" cy="10.5" r="1"/></svg></span><span class="t">Camera</span><span class="chev">›</span>
   </button>
   <button class="menu-btn" onclick="go('settings')">
-    <span class="ic"><img alt="" src="art/icons/menu-settings.webp?v=2.4"></span><span class="t">Settings</span><span class="chev">›</span>
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="t">Settings</span><span class="chev">›</span>
   </button>
 </section>
 
 <!-- YARDAGES VIEW -->
 <section class="screen" id="yardages">
   <div class="bar">
-    <button class="iconbtn" onclick="go('home')" aria-label="Home">⌂</button>
+    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.6" width="40" height="40"></button>
     <h1>Yardages</h1>
     <button class="iconbtn" id="pinBtn" onclick="togglePin()">📌 Pin</button>
     <button class="iconbtn" onclick="go('edit')">Edit</button>
@@ -282,7 +286,7 @@
 <!-- SETTINGS -->
 <section class="screen" id="settings">
   <div class="bar">
-    <button class="iconbtn" onclick="go('home')" aria-label="Home">⌂</button>
+    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.6" width="40" height="40"></button>
     <h1>Settings</h1>
   </div>
   <div class="section-label" style="margin-top:6px">Cloud save</div>
@@ -291,8 +295,7 @@
 
   <div class="section-label">App</div>
   <div class="actions">
-    <button class="btn" onclick="checkUpdate()">Update app</button>
-    <button class="btn" onclick="toggleTheme()">Light / Dark</button>
+    <button class="btn full" onclick="checkUpdate()">Update app</button>
   </div>
   <p class="hint">“Update app” pulls the newest version. Your yardages stay put.</p>
   <p class="hint" id="ver"></p>
@@ -301,7 +304,7 @@
 <!-- GAMES -->
 <section class="screen" id="games">
   <div class="bar">
-    <button class="iconbtn" onclick="go('home')" aria-label="Home">⌂</button>
+    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.6" width="40" height="40"></button>
     <h1>Proximity Test</h1>
     <button class="iconbtn" onclick="go('history')">History</button>
   </div>
@@ -386,6 +389,7 @@
 
 <div class="wn" id="whatsNew" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
   <div class="box">
+    <img class="wnlogo" alt="" src="art/brand/caddie-logo.webp?v=2.6" width="76" height="76">
     <h2 id="wnTitle">What's new</h2>
     <div class="v" id="wnVer"></div>
     <ul id="wnList"></ul>
@@ -393,10 +397,16 @@
   </div>
 </div>
 
-<script src="cloud.js?v=2.5"></script>
+<script src="cloud.js?v=2.6"></script>
 <script>
-const APP_VERSION = '2.5';
+const APP_VERSION = '2.6';
 const WHATS_NEW = {
+  '2.6': [
+    'New RatLab Caddie logo, on your home screen and throughout the app.',
+    'New look to match the other RatLab sites: black, cream and red.',
+    'Tap the logo at the top of any screen to go home.',
+    'To get the new home-screen icon, remove the app and add it again.'
+  ],
   '2.5': [
     'Settings is simpler: the manual Backup section is gone. Cloud save keeps your yardages and game history safe automatically.'
   ],
@@ -478,10 +488,10 @@ function toggleTheme(){
   applyTheme(); saveNow(false);
 }
 function applyTheme(){
-  document.body.classList.toggle('light', state.theme === 'light');
-  document.querySelector('meta[name=theme-color]').content = state.theme === 'light' ? '#f8f0df' : '#0f1a14';
-  // Dark status-bar text on the cream theme (takes effect the next time the home-screen app opens)
-  document.querySelector('meta[name=apple-mobile-web-app-status-bar-style]').content = state.theme === 'light' ? 'default' : 'black-translucent';
+  // One RatLab theme (black, cream and red), same as RatLab Gallery
+  document.body.classList.remove('light');
+  document.querySelector('meta[name=theme-color]').content = '#0b0a08';
+  document.querySelector('meta[name=apple-mobile-web-app-status-bar-style]').content = 'black-translucent';
 }
 
 /* ---------- Yardage display ---------- */
