@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Rat Lab Caddie">
 <meta name="theme-color" content="#0b0a08">
 <title>Rat Lab Caddie</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.7">
-<link rel="icon" type="image/png" href="favicon.png?v=2.7">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.8">
+<link rel="icon" type="image/png" href="favicon.png?v=2.8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -220,6 +220,13 @@
   .stepper input{flex:1;text-align:center;font-size:26px;font-weight:800;height:52px}
   .stepper .unit{color:var(--muted);font-size:14px;width:30px}
   .stepper.off{opacity:.3;pointer-events:none}
+  .hitrow{display:flex;align-items:center;gap:10px}
+  .hitrow input{flex:1;height:60px;text-align:center;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .hitrow input::placeholder{color:var(--line2);font-weight:700}
+  .hitrow .unit{color:var(--muted);font-size:15px;font-weight:600;width:30px}
+  .hitres{margin-top:8px;text-align:center;font:600 15px Inter,sans-serif;color:var(--muted);min-height:20px}
+  .hitres b{font-weight:800;color:var(--text)}
+  .hitres.short b{color:var(--accent2)}.hitres.long b{color:var(--accent)}
   .trio{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px}
   .trio button{height:60px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:18px}
   .trio button.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -293,7 +300,7 @@
   <div class="hero">
     <div class="hero-contour" aria-hidden="true"></div>
     <div class="home-title">
-      <img class="logo" alt="" src="art/brand/caddie-logo.webp?v=2.7" width="240" height="240">
+      <img class="logo" alt="" src="art/brand/caddie-logo.webp?v=2.8" width="240" height="240">
       <h1 class="sr">RatLab Caddie</h1>
     </div>
     <svg class="hero-drip" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V40C1160 40 1150 70 1146 104C1142 138 1118 138 1114 104C1110 70 1100 46 1050 46C990 46 980 58 974 82C970 98 956 98 952 82C946 56 930 44 860 44C800 44 790 70 786 120C783 152 760 152 757 120C753 74 742 50 690 50C630 50 618 60 612 76C608 88 596 88 592 76C586 58 570 42 500 42C440 42 430 66 426 96C422 124 402 124 398 96C394 66 382 48 330 48C280 48 268 58 262 72C258 82 246 82 242 72C236 56 222 40 160 40C110 40 100 62 96 88C92 112 74 112 70 88C66 62 56 40 0 40Z"/></svg>
@@ -318,7 +325,7 @@
 <!-- YARDAGES VIEW -->
 <section class="screen" id="yardages">
   <div class="bar">
-    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.7" width="40" height="40"></button>
+    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.8" width="40" height="40"></button>
     <h1>Yardages</h1>
     <button class="iconbtn" id="pinBtn" onclick="togglePin()">📌 Pin</button>
     <button class="iconbtn" onclick="go('edit')">Edit</button>
@@ -364,7 +371,7 @@
 <!-- SETTINGS -->
 <section class="screen" id="settings">
   <div class="bar">
-    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.7" width="40" height="40"></button>
+    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.8" width="40" height="40"></button>
     <h1>Settings</h1>
   </div>
   <div class="section-label" style="margin-top:6px">Cloud save</div>
@@ -382,7 +389,7 @@
 <!-- GAMES -->
 <section class="screen" id="games">
   <div class="bar">
-    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.7" width="40" height="40"></button>
+    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.8" width="40" height="40"></button>
     <h1>Proximity Test</h1>
     <button class="iconbtn" onclick="go('history')">History</button>
   </div>
@@ -415,12 +422,12 @@
   </div>
 
   <div class="axis">
-    <div class="h">Short / Long</div>
-    <div class="trio" id="rowSL">
-      <button data-v="-1" onclick="setDir('sl',-1)">Short</button>
-      <input id="inSL" inputmode="numeric" pattern="[0-9]*" placeholder="0" oninput="typeYds('sl',this.value)">
-      <button data-v="1" onclick="setDir('sl',1)">Long</button>
+    <div class="h">Distance hit</div>
+    <div class="hitrow">
+      <input id="inHit" inputmode="numeric" pattern="[0-9]*" oninput="typeHit(this.value)" aria-label="Yards you hit it">
+      <span class="unit">yds</span>
     </div>
+    <div class="hitres" id="hitRes"></div>
   </div>
   <div class="needside" id="needSide"></div>
 
@@ -466,11 +473,11 @@
 <div class="toast" id="toast"></div>
 
 <!-- liquid curtain for page changes -->
-<div class="curtain" id="curtain" aria-hidden="true"><div class="c-body"></div><img class="c-rat" src="art/brand/caddie-logo.webp?v=2.7" alt="" width="240" height="240" decoding="async"><svg class="c-drip" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 0H1200V40C1160 40 1150 70 1146 104C1142 138 1118 138 1114 104C1110 70 1100 46 1050 46C990 46 980 58 974 82C970 98 956 98 952 82C946 56 930 44 860 44C800 44 790 70 786 120C783 152 760 152 757 120C753 74 742 50 690 50C630 50 618 60 612 76C608 88 596 88 592 76C586 58 570 42 500 42C440 42 430 66 426 96C422 124 402 124 398 96C394 66 382 48 330 48C280 48 268 58 262 72C258 82 246 82 242 72C236 56 222 40 160 40C110 40 100 62 96 88C92 112 74 112 70 88C66 62 56 40 0 40Z"/></svg><svg class="c-waves" viewBox="0 0 1200 220" preserveAspectRatio="none"></svg></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="c-body"></div><img class="c-rat" src="art/brand/caddie-logo.webp?v=2.8" alt="" width="240" height="240" decoding="async"><svg class="c-drip" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 0H1200V40C1160 40 1150 70 1146 104C1142 138 1118 138 1114 104C1110 70 1100 46 1050 46C990 46 980 58 974 82C970 98 956 98 952 82C946 56 930 44 860 44C800 44 790 70 786 120C783 152 760 152 757 120C753 74 742 50 690 50C630 50 618 60 612 76C608 88 596 88 592 76C586 58 570 42 500 42C440 42 430 66 426 96C422 124 402 124 398 96C394 66 382 48 330 48C280 48 268 58 262 72C258 82 246 82 242 72C236 56 222 40 160 40C110 40 100 62 96 88C92 112 74 112 70 88C66 62 56 40 0 40Z"/></svg><svg class="c-waves" viewBox="0 0 1200 220" preserveAspectRatio="none"></svg></div>
 
 <div class="wn" id="whatsNew" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
   <div class="box">
-    <img class="wnlogo" alt="" src="art/brand/caddie-logo.webp?v=2.7" width="76" height="76">
+    <img class="wnlogo" alt="" src="art/brand/caddie-logo.webp?v=2.8" width="76" height="76">
     <h2 id="wnTitle">What's new</h2>
     <div class="v" id="wnVer"></div>
     <ul id="wnList"></ul>
@@ -478,10 +485,14 @@
   </div>
 </div>
 
-<script src="cloud.js?v=2.7"></script>
+<script src="cloud.js?v=2.8"></script>
 <script>
-const APP_VERSION = '2.7';
+const APP_VERSION = '2.8';
 const WHATS_NEW = {
+  '2.8': [
+    'Proximity Test: type the yardage you actually hit. The app works out how short or long you were.',
+    'Left / Right still works the same way.'
+  ],
   '2.7': [
     'The RatLab drip look from the main site: a cream curtain with the rat pours over the screen as you move around.',
     'Home drips from black into cream, with flowing contour lines behind the logo.',
@@ -964,12 +975,18 @@ function renderPlay(){
   document.getElementById('targetNum').innerHTML = `${t}<small>yds</small>`;
   const s = suggestClub(t);
   document.getElementById('clubSug').innerHTML = s ? `Closest club: <b>${esc(s.txt)}</b> (${s.y} YDS)` : '';
-  ['lr','sl'].forEach(ax => {
+  ['lr'].forEach(ax => {
     const d = axSide(sh, ax), m = axMag(sh, ax);
     document.querySelectorAll('#row'+ax.toUpperCase()+' button').forEach(b => b.classList.toggle('sel', +b.dataset.v === d));
     const inp = document.getElementById('in'+ax.toUpperCase());
-    if(document.activeElement !== inp) inp.value = m ? m : '';
+    if(document.activeElement !== inp || inp.dataset.i != i) inp.value = m ? m : '';
+    inp.dataset.i = i;
   });
+  const hin = document.getElementById('inHit');
+  hin.placeholder = t;
+  if(document.activeElement !== hin || hin.dataset.i != i) hin.value = hitOf(sh, t) ?? '';
+  hin.dataset.i = i;
+  showHit(sh, t);
   markNeeds.shown = false; markNeeds();
   updateScoreLine();
   document.getElementById('nextBtn').textContent = i === SHOTS-1 ? 'Finish round ✓' : 'Next shot ›';
@@ -1000,14 +1017,38 @@ function typeYds(ax, val){
   syncAx(sh, ax); saveNow(false); updateScoreLine(); markNeeds();
 }
 function missingSide(sh){
-  return ['lr','sl'].filter(ax => axMag(sh,ax) > 0 && !axSide(sh,ax));
+  return ['lr'].filter(ax => axMag(sh,ax) > 0 && !axSide(sh,ax));
+}
+// Distance: type the yards you hit; short/long is worked out from the target.
+// Stored as before (sl = hit - target) so scoring, the card and stats are unchanged.
+function hitOf(sh, t){
+  if(sh.hit != null) return sh.hit;
+  const sl = (sh.sld != null || sh.slm != null) ? (sh.sld || 1) * (sh.slm || 0) : sh.sl;
+  return sl ? t + sl : null;                       // older shots entered as yards short/long
+}
+function typeHit(val){
+  const cur = state.current, sh = cur.shots[cur.idx], t = cur.targets[cur.idx];
+  const v = parseInt(String(val).replace(/[^0-9]/g,''));
+  delete sh.sld; delete sh.slm;
+  if(isNaN(v)){ sh.hit = null; sh.sl = 0; }
+  else { sh.hit = Math.min(999, v); sh.sl = sh.hit - t; }
+  saveNow(false); updateScoreLine(); showHit(sh, t);
+}
+function showHit(sh, t){
+  const el = document.getElementById('hitRes'), h = hitOf(sh, t);
+  el.className = 'hitres';
+  if(h == null){ el.textContent = 'Type how far it went'; return; }
+  const d = h - t;
+  if(!d){ el.innerHTML = '<b>Pin high</b>'; return; }
+  el.classList.add(d < 0 ? 'short' : 'long');
+  el.innerHTML = `<b>${Math.abs(d)} yds ${d < 0 ? 'short' : 'long'}</b>`;
 }
 function markNeeds(show){
   const sh = state.current.shots[state.current.idx], miss = missingSide(sh);
-  ['lr','sl'].forEach(ax => document.querySelectorAll('#row'+ax.toUpperCase()+' button')
+  ['lr'].forEach(ax => document.querySelectorAll('#row'+ax.toUpperCase()+' button')
     .forEach(b => b.classList.toggle('need', miss.includes(ax) && !!(show || markNeeds.shown))));
   document.getElementById('needSide').textContent = (show || markNeeds.shown) && miss.length
-    ? 'Pick ' + miss.map(a => a==='lr' ? 'Left or Right' : 'Short or Long').join(' and ') : '';
+    ? 'Pick Left or Right' : '';
   if(!miss.length) markNeeds.shown = false;
 }
 
