@@ -291,47 +291,6 @@
   .chart-cap b{color:var(--text)}
   svg text{font-family:inherit}
   .soon{text-align:center;color:var(--muted);padding:60px 10px;font-size:18px}
-  /* GC3: use the existing Caddie cards and display type */
-  #gc3 .gc-panel{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
-  #gc3 .gc-status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:8px}
-  #gc3 .gc-dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
-  #gc3 .gc-status[data-state="live"] .gc-dot{background:#77d99b}
-  #gc3 .gc-status[data-state="busy"] .gc-dot{background:var(--accent2)}
-  #gc3 .gc-status[data-state="error"] .gc-dot{background:var(--danger)}
-  #gc3 .gc-title{font:800 19px/1.1 var(--display);text-transform:uppercase;margin:0 0 8px}
-  #gc3 label.gc-label{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;margin:14px 0 6px}
-  #gc3 .gc-buttons{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  #gc3 .gc-buttons .btn{flex:1;min-height:48px}
-  #gc3 button:disabled{opacity:.4;cursor:default}
-  #gc3 .gc-big{background:var(--card2);text-align:left;padding:18px}
-  #gc3 .gc-big .gc-value{font-size:70px;font-weight:800;line-height:1.1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
-  #gc3 .gc-big .gc-value small{font-size:20px;font-weight:600;color:var(--muted);letter-spacing:0}
-  #gc3 .gc-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  #gc3 .gc-metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
-  #gc3 .gc-metric span{display:block;font-size:12px;color:var(--muted);font-weight:600}
-  #gc3 .gc-metric b{display:block;font-size:23px;font-variant-numeric:tabular-nums;margin-top:5px;overflow-wrap:anywhere}
-  #gc3 .gc-history{display:flex;flex-direction:column;gap:7px}
-  #gc3 .gc-shot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:12px}
-  #gc3 .gc-shot small{color:var(--muted);display:block;margin-top:4px}
-  #gc3 .gc-shot b{font-variant-numeric:tabular-nums;font-size:21px}
-  #gc3 .gc-detail{overflow-wrap:anywhere;white-space:pre-line}
-  #gc3 .gc-file{font-size:14px;margin-bottom:8px}
-  #gc3 .gc-inline{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  #gc3 .gc-inline .section-label{margin:0}
-  #gc3 .gc-help{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0 0}
-  #gc3 .gc-help summary{cursor:pointer;color:var(--text);padding:5px 0}
-  #gc3 [hidden]{display:none!important}
-  #gc3 #blePanel a{color:var(--text);font-weight:700}
-  #gc3 #blePanel .gc-inline{gap:6px;flex-wrap:wrap}
-  #gc3 .gc-test{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line2);border-radius:20px;padding:3px 9px;margin-bottom:8px;font-weight:700}
-  #gc3 #bleReport{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-  #gc3 #bleExport,#gc3 #bleLatest{width:100%;color:var(--text);font:13px/1.5 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);padding:10px;border-radius:10px;overflow-wrap:anywhere;margin-top:10px}
-  #gc3 #bleLatest:empty{display:none}
-  #gc3 #bleNonzero{font-size:13px;color:var(--muted)}
-  #gc3 #bleResult:empty{display:none}
-  #gc3 #bleURL{margin-top:10px}
-  #gc3 #bleReport .btn{letter-spacing:.04em;font-size:13px;padding:9px}
-  #gc3 .gc-adapter>summary{font-size:15px;color:var(--text);cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
@@ -357,86 +316,10 @@
   <button class="menu-btn" onclick="openCamera()">
     <span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.2"/><path d="M15.5 10.5l6-3.2v9.4l-6-3.2"/><circle cx="7" cy="10.5" r="1"/></svg></span><span class="t">Camera</span><span class="chev">›</span>
   </button>
-  <button class="menu-btn" onclick="go('gc3')">
-    <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15"/><rect x="8.5" y="6" width="6" height="5" rx="1"/><path d="M9 15h5M9 17.5h5"/></svg></span><span class="t">Launch Monitor</span><span class="chev">›</span>
-  </button>
   <button class="menu-btn" onclick="go('settings')">
     <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="t">Settings</span><span class="chev">›</span>
   </button>
   </div></div>
-</section>
-
-<!-- GC3 -->
-<section class="screen" id="gc3">
-  <div class="bar">
-    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.8" width="40" height="40"></button>
-    <h1>Launch Monitor</h1>
-  </div>
-  <div class="gc-panel" id="blePanel">
-    <div class="gc-inline">
-      <h2 class="gc-title">GC3 Bluetooth</h2>
-      <span class="gc-test">Test</span>
-    </div>
-    <div class="gc-status" data-state="idle" role="status" id="bleStatus"><i class="gc-dot"></i><span id="bleState">Checking browser…</span></div>
-    <p class="hint" id="bleHint"></p>
-    <div id="blePhone" hidden>
-      <p class="hint">On iPhone, open this page in <a href="https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener noreferrer">Bluefy</a> to try Bluetooth. You can still import shots here.</p>
-      <div class="gc-buttons"><button type="button" class="btn" id="bleLink">Copy test link</button></div>
-      <input aria-label="Bluetooth test link" readonly id="bleURL" hidden>
-    </div>
-    <div class="gc-buttons" id="bleControls" hidden>
-      <button type="button" class="btn primary" id="bleStart">Listen to GC3</button>
-      <button type="button" class="btn" id="bleStop" hidden>Stop listening</button>
-    </div>
-    <div id="bleReport" hidden>
-      <div class="gc-inline">
-        <strong id="bleCount">0 messages</strong>
-        <span id="bleNonzero"></span>
-      </div>
-      <div id="bleChannels" class="hint"></div>
-      <div id="bleLatest"></div>
-      <div class="gc-buttons">
-        <button type="button" class="btn" id="bleCopy">Copy log</button>
-        <button type="button" class="btn" id="bleReset">Clear log</button>
-      </div>
-      <p class="hint" id="bleResult" role="status"></p>
-      <details class="gc-help" id="bleDetails"><summary>Review messages</summary>
-        <textarea readonly spellcheck="false" id="bleExport" aria-label="Bluetooth log" rows="6"></textarea>
-      </details>
-    </div>
-    <details class="gc-help"><summary>About this test</summary>
-      This checks whether your GC3 sends automatic updates. It doesn't send shot commands or calculate yardage. Messages can include device information. The latest 150 stay in this tab until you clear the log or reload. Review the log before sharing.
-    </details>
-  </div>
-  <details class="gc-panel gc-adapter" id="gcAdapter">
-    <summary>WiFi adapter</summary>
-    <p class="hint">Use this only if you have a separate device that provides a RatLab shot feed. The GC3 hotspot address alone cannot supply that format.</p>
-    <label class="gc-label" for="gcAddress">Local adapter URL</label>
-    <input id="gcAddress" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://192.168.1.25/shots">
-    <div class="gc-buttons">
-      <button class="btn primary" id="gcConnect" type="button">Test adapter</button>
-      <button class="btn" id="gcStop" type="button" hidden>Disconnect</button>
-    </div>
-    <div id="gcStatus" class="gc-status" style="margin-top:12px" data-state="idle" role="status"><i class="gc-dot"></i><span>Not connected</span></div>
-    <p class="hint gc-detail" id="gcMessage" aria-live="polite">The adapter must serve ratlab-shots-v1 data and allow access from this site.</p>
-  </details>
-  <div class="gc-panel gc-big">
-    <div class="gc-inline"><span class="section-label">Last shot · carry</span><span class="hint" id="gcShotSource"></span></div>
-    <div class="gc-value" id="gcCarry">— <small>yd</small></div>
-    <p class="hint" id="gcLast">No shots recorded</p>
-  </div>
-  <div class="gc-metrics" id="gcMetrics"></div>
-  <div class="section-label">Import shots</div>
-  <div class="gc-panel">
-    <h2 class="gc-title">FSX CSV</h2>
-    <p class="hint">Export your shot table from Foresight software, with distances in yards and speeds in mph, then select the CSV file. Imported shots stay on this device.</p>
-    <label for="gcFile" class="gc-label">Shot data file</label>
-    <input class="gc-file" id="gcFile" type="file" accept=".csv,text/csv">
-    <p id="gcImportMessage" class="hint" role="status"></p>
-  </div>
-  <div class="gc-inline"><div class="section-label">Shot history</div><button class="iconbtn" id="gcClear" type="button">Clear</button></div>
-  <p class="hint" id="gcCount"></p>
-  <div class="gc-history" id="gcHistory"></div>
 </section>
 
 <!-- YARDAGES VIEW -->
@@ -604,9 +487,8 @@
 
 <script src="cloud.js?v=2.8"></script>
 <script>
-const APP_VERSION = '2.9.1';
+const APP_VERSION = '2.9.2';
 const WHATS_NEW = {
-  '2.9.1': ['Launch Monitor can now test for GC3 Bluetooth messages in compatible browsers. Shot history still requires an import or an adapter.'],
   '2.8': [
     'Proximity Test: type the yardage you actually hit. The app works out how short or long you were.',
     'Left / Right still works the same way.'
@@ -671,7 +553,6 @@ function toast(msg){
 
 /* ---------- Navigation ---------- */
 function goNow(id, keep){
-  if(curScreen === 'gc3' && id !== 'gc3') GC3.leave();
   state.lastScreen = id; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
   document.body.classList.toggle('home-bg', id === 'home');
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
@@ -680,7 +561,6 @@ function goNow(id, keep){
   if(id === 'games') renderGames();
   if(id === 'play') renderPlay();
   if(id === 'history') renderHistory();
-  if(id === 'gc3') GC3.enter();
   curScreen = id;
   pauseHidden();
   window.scrollTo(0,0);
@@ -997,7 +877,7 @@ const SEEN_KEY = 'caddie.seenVersion';
 function maybeWhatsNew(){
   let seen = null; try{ seen = localStorage.getItem(SEEN_KEY); }catch(e){}
   const notes = WHATS_NEW[APP_VERSION];
-  if(seen === APP_VERSION || !notes || location.hash==='#gc3') return;
+  if(seen === APP_VERSION || !notes) return;
   document.getElementById('wnVer').textContent = 'Version ' + APP_VERSION;
   document.getElementById('wnList').innerHTML = notes.map(n => '<li>' + esc(n) + '</li>').join('');
   document.getElementById('whatsNew').classList.add('show');
@@ -1389,391 +1269,6 @@ function statHit(body, cat, mine, shots){
     `<div class="stat-note">${n} shots total.${mine.length > 3 ? ` Last 3 rounds: <b>${Math.round(recent.filter(v=>v<=5).length/recent.length*100)}%</b> inside 5 yds.` : ''}</div>`;
 }
 
-/* GC3 diagnostics. Listen only to the two verified GATT characteristics.
-   A notification is not a shot. Never copy these events into the shot store. */
-const GC3Bluetooth = (() => {
-  const $ = id => document.getElementById(id);
-  const serviceId = '989c7738-be1c-42ad-8966-04b438bc3ec6';
-  const channels = ['01241a02-803d-11e6-ae22-56b6b7499611','7f3612a1-bf80-4768-a2a9-7d9ea6ef979b'];
-  const short = id => id.slice(0,8).toUpperCase();
-  const supported = () => typeof navigator.bluetooth?.requestDevice === 'function';
-  const events = [], counts = [0,0];
-  let current = null, total = 0, nonzero = 0, sequence = 0, renderTimer;
-  function state(mode,title,text){
-    $('bleStatus').dataset.state=mode;
-    $('bleState').textContent=title;
-    $('bleHint').textContent=text;
-  }
-  function enter(){
-    if(current)return;
-    const available=supported();
-    $('blePhone').hidden=available;
-    $('bleControls').hidden=!available;
-    $('bleStart').hidden=false;
-    $('bleStop').hidden=true;
-    if(!available)state('idle','Bluetooth unavailable here','This browser cannot listen to your GC3.');
-    else state('idle','Ready for a test','Disconnect other apps from the GC3, then choose your monitor. This checks for messages only.');
-  }
-  function render(){
-    clearTimeout(renderTimer);renderTimer=null;
-    $('bleReport').hidden=!current&&!total&&!$('bleResult').textContent;
-    $('bleCount').textContent=total+' message'+(total===1?'':'s');
-    $('bleNonzero').textContent=nonzero+' with nonzero data';
-    $('bleChannels').textContent=channels.map((c,i)=>short(c)+' · '+counts[i]).join('   /   ');
-    $('bleCopy').disabled=$('bleReset').disabled=!total;
-    const last=events.at(-1);
-    $('bleLatest').textContent=!last?'':new Date(last.at).toLocaleTimeString()+' · '+short(last.id)+' · '+last.hex.length/2+' bytes · '+
-      (!last.hex?'Empty':/^0+$/.test(last.hex)?'All zeros':last.hex.slice(0,80)+(last.hex.length>80?'…':''));
-    $('bleExport').value=JSON.stringify({type:'GC3 Bluetooth notifications',service:serviceId,total,events},null,2);
-  }
-  function receive(session,i,v){
-    if(session!==current||!v?.buffer)return;
-    const bytes=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
-    const hex=Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
-    events.push({session:session.number,at:new Date().toISOString(),id:channels[i],hex});
-    if(events.length>150)events.shift();
-    counts[i]++;total++;
-    if(bytes.some(b=>b!==0))nonzero++;
-    if(!renderTimer)renderTimer=setTimeout(render,100);
-  }
-  function stop(title='Stopped',message='Listening stopped. Any messages remain here until you clear the log or reload.',mode='idle'){
-    const session=current;if(!session)return;
-    current=null;
-    if(session.ready){
-      const count=total-session.startCount;
-      $('bleResult').textContent=count+' automatic update'+(count===1?'':'s')+' during this connection.';
-    }
-    clearTimeout(session.timeout);
-    for(const [c,listener] of session.handlers)c.removeEventListener('characteristicvaluechanged',listener);
-    const device=session.device;
-    if(device){
-      device.removeEventListener('gattserverdisconnected',session.lost);
-      try{device.gatt.disconnect();}catch{}
-    }
-    $('bleStart').hidden=false;$('bleStop').hidden=true;
-    state(mode,title,message);
-    render();
-  }
-  async function start(){
-    if(current||!supported())return;
-    const session={number:++sequence,handlers:[],lost:()=>{if(current===session)stop('Connection lost','Choose your GC3 again to resume the test.','error');}};
-    current=session;
-    $('bleStart').hidden=true;$('bleStop').hidden=false;
-    $('bleResult').textContent='';
-    session.startCount=total;
-    state('busy','Choose your GC3','Select your own monitor in the Bluetooth window.');
-    try{
-      const device=await navigator.bluetooth.requestDevice({filters:[{services:[serviceId]}],optionalServices:[serviceId]});
-      if(current!==session)return;
-      session.device=device;
-      device.addEventListener('gattserverdisconnected',session.lost);
-      state('busy','Connecting…','Keep the GC3 awake and leave this page open.');
-      session.timeout=setTimeout(()=>{if(current===session)stop('Connection timed out','Close any other app using your GC3, then try again.','error');},25000);
-      const server=await device.gatt.connect();
-      if(current!==session){if(current?.device!==device)device.gatt.disconnect();return;}
-      const service=await server.getPrimaryService(serviceId);
-      const listening=[];
-      for(const [i,id] of channels.entries()){
-        if(current!==session)return;
-        try{
-          const c=await service.getCharacteristic(id);
-          if(current!==session)return;
-          const listener=e=>receive(session,i,e.target.value);
-          c.addEventListener('characteristicvaluechanged',listener);
-          session.handlers.push([c,listener]);
-          await c.startNotifications();
-          listening.push(short(id));
-        }catch{/* A firmware version may expose only one usable channel. */}
-      }
-      if(current!==session)return;
-      clearTimeout(session.timeout);
-      if(!listening.length){stop('No notifications available','The monitor connected but neither entry accepted notifications.','error');return;}
-      session.ready=true;
-      state('busy',listening.length===2?'Listening on both channels':'Listening on '+listening[0]+' only','Wait five seconds, hit one shot, then stop listening. Compare the log with the GC3 screen. Messages alone do not confirm a shot.');
-      render();
-    }catch(error){
-      if(current!==session)return;
-      if(error.name==='NotFoundError'&&!session.device)stop('No device selected','Choose your GC3 when you are ready.');
-      else stop('Could not listen','Check Bluetooth permission and disconnect other apps using your GC3. '+(error.name||''),'error');
-    }
-  }
-  async function copy(text,input){
-    try{await navigator.clipboard.writeText(text);toast('Copied');}
-    catch{
-      input.hidden=false;
-      if(input===$('bleExport'))$('bleDetails').open=true;
-      input.value=text;input.focus();input.select();input.setSelectionRange(0,text.length);
-      toast('Select Copy to finish');
-    }
-  }
-  $('bleLink').addEventListener('click',()=>copy(location.origin+location.pathname+'#gc3',$('bleURL')));
-  $('bleStart').addEventListener('click',start);
-  $('bleStop').addEventListener('click',()=>stop());
-  $('bleCopy').addEventListener('click',()=>{render();copy($('bleExport').value,$('bleExport'));});
-  $('bleReset').addEventListener('click',()=>{
-    if(!confirm('Clear the Bluetooth log? Saved shots will stay on this device.'))return;
-    if(current)current.startCount=0;
-    $('bleResult').textContent='';
-    total=nonzero=0;events.length=0;counts.fill(0);render();
-  });
-  window.addEventListener('pagehide',()=>stop());
-  return {enter,leave:()=>stop()};
-})();
-
-/* ---------- Launch monitor (local only) ---------- */
-const GC3 = (() => {
-  const $ = id => document.getElementById(id);
-  const storeKey = 'ratlab.gc3.shots.v1';
-  const maxShots = 1000;
-  const fields = [
-    ['total','Total distance','yd'],['ballSpeed','Ball speed','mph'],
-    ['clubSpeed','Club speed','mph'],['smash','Smash factor',''],
-    ['launch','Launch angle','°'],['direction','Launch direction','°'],
-    ['spin','Total spin','rpm'],['spinAxis','Spin axis','°'],
-    ['attack','Angle of attack','°'],['path','Club path','°'],
-    ['offline','Offline','yd'],['height','Peak height','yd']
-  ];
-  const aliases = {
-    carry:['carry','carrydistance','carryyd','carryyds','carryyards','carrydistanceyd','carrydistanceyds','carrydistanceyards'],
-    total:['total','totaldistance','totalyd','totalyds','totalyards','totaldistanceyd','totaldistanceyds','totaldistanceyards'],
-    ballSpeed:['ballspeed','ballspeedmph'],clubSpeed:['clubspeed','clubheadspeed','clubspeedmph','clubheadspeedmph'],
-    smash:['smash','smashfactor','efficiency'],launch:['launch','launchangle','verticallaunchangle','launchangledeg','vla'],
-    direction:['direction','launchdirection','sideangle','horizontalangle','hla','pushpull','launchdirectiondeg','sideangledeg'],
-    spin:['spin','totalspin','totalspinrpm','spinrpm'],spinAxis:['spinaxis','spinaxisdeg','tiltangle'],
-    attack:['attack','angleofattack','attackangle','angleofattackdeg','attackangledeg','aoa'],
-    path:['path','clubpath','clubpathdeg','pathinout'],offline:['offline','offlineyd','offlineyds','offlineyards'],
-    height:['height','peakheight','peakheightyd','peakheightyds','peakheightyards']
-  };
-  const norm = v => String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
-  const number = v => {
-    if(typeof v!=='number' && typeof v!=='string') return null;
-    if(typeof v==='string' && !v.trim()) return null;
-    const n=Number(v); return Number.isFinite(n) ? n : null;
-  };
-  const bounds={carry:[0,1000],total:[0,1000],ballSpeed:[0,300],clubSpeed:[0,250],smash:[0,3],launch:[-90,90],direction:[-180,180],spin:[0,30000],spinAxis:[-180,180],attack:[-90,90],path:[-90,90],offline:[-1000,1000],height:[0,500]};
-  function clean(row){
-    const out={};
-    for(const field of Object.keys(bounds)){
-      const v=number(row[field]), [lo,hi]=bounds[field];
-      if(v!==null && v>=lo && v<=hi) out[field]=v;
-    }
-    return out;
-  }
-  let shots=[];
-  try{
-    const old=JSON.parse(localStorage.getItem(storeKey)||'[]');
-    if(Array.isArray(old)) shots=old.filter(s=>s&&typeof s.key==='string'&&['CSV','WiFi feed'].includes(s.source)&&Object.keys(clean(s)).length).slice(-maxShots);
-  }catch(e){}
-  let controller=null,timer=null,serial=0,active=false,endpoint=null,seen=new Set(),lastReport='';
-  const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:1}):'—';
-  function setStatus(state,title,message){
-    $('gcStatus').dataset.state=state;
-    $('gcStatus').querySelector('span').textContent=title;
-    $('gcMessage').textContent=message;
-  }
-  function persist(){
-    try{localStorage.setItem(storeKey,JSON.stringify(shots));return true;}
-    catch(e){return false;}
-  }
-  function append(rows){
-    const keys=new Set(shots.map(s=>s.key)), fresh=[];
-    for(const s of rows) if(!keys.has(s.key)){keys.add(s.key);fresh.push(s);}
-    shots=shots.concat(fresh).slice(-maxShots);
-    const saved=persist();render();return {count:fresh.length,saved};
-  }
-  function render(){
-    const latest=shots.at(-1);
-    $('gcCarry').firstChild.textContent=fmt(latest?.carry)+' ';
-    $('gcShotSource').textContent=latest?.source||'';
-    $('gcLast').textContent=latest?(latest.club?latest.club+' · ':'')+new Date(latest.at).toLocaleString():'No shots recorded';
-    $('gcMetrics').replaceChildren(...fields.map(([k,label,unit])=>{
-      const tile=document.createElement('div');tile.className='gc-metric';
-      const span=document.createElement('span');span.textContent=label+(unit?' · '+unit:'');
-      const value=document.createElement('b');value.textContent=fmt(latest?.[k]);
-      tile.append(span,value);return tile;
-    }));
-    $('gcCount').textContent=shots.length?shots.length+' saved on this device (latest 10 shown)':'No shots yet.';
-    $('gcClear').disabled=!shots.length;
-    $('gcHistory').replaceChildren(...shots.slice(-10).reverse().map(s=>{
-      const div=document.createElement('div');div.className='gc-shot';
-      const label=document.createElement('div');label.textContent=s.club||'Shot';
-      const small=document.createElement('small');small.textContent=s.source+' · '+new Date(s.at).toLocaleTimeString();label.append(small);
-      const value=document.createElement('b');value.textContent=fmt(s.carry)+(Number.isFinite(s.carry)?' yd':'');
-      div.append(label,value);return div;
-    }));
-  }
-  // Only user-specified private network addresses; never scan a LAN or send to a cloud proxy.
-  function getEndpoint(raw){
-    const text=raw.trim();
-    if(!text) throw Error('Enter a local adapter URL first.');
-    const explicit=/^https?:\/\//i.test(text);
-    if(!explicit && !/^\d{1,3}(\.\d{1,3}){3}(?::\d+)?(?:\/[^\s]*)?$/.test(text)) throw Error('Enter a private IPv4 address or an HTTP(S) local URL.');
-    const u=new URL(explicit?text:'https://'+text);
-    const p=u.hostname.split('.').map(Number);
-    const ipv4=p.length===4&&p.every(n=>Number.isInteger(n)&&n>=0&&n<=255);
-    const local=ipv4&&(p[0]===10||(p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)||(p[0]===169&&p[1]===254));
-    if(!local||!['http:','https:'].includes(u.protocol)||u.username||u.password||u.hash||u.search) throw Error('Use a private IPv4 address and optional port/path, without credentials or query strings.');
-    return {url:u, explicit};
-  }
-  async function read(url,signalId){
-    const ac=new AbortController();controller=ac;
-    const timeout=setTimeout(()=>ac.abort(),5500);
-    try{
-      const response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',redirect:'error',cache:'no-store',signal:ac.signal});
-      if(signalId!==serial) throw Error('Cancelled');
-      if(!response.ok) return {status:response.status,type:'http'};
-      const type=response.headers.get('content-type')||'';
-      if(!/json/i.test(type)) return {status:response.status,type:'non-json'};
-      const text=await response.text();
-      if(text.length>1000000) return {status:response.status,type:'too-large'};
-      try{return {status:response.status,type:'json',body:JSON.parse(text)};}
-      catch(e){return {status:response.status,type:'invalid-json'};}
-    }finally{clearTimeout(timeout);if(controller===ac)controller=null;}
-  }
-  // RatLab's documented optional adapter format, not a claim about GC3's native protocol.
-  function parseFeed(body){
-    if(!body||body.protocol!=='ratlab-shots-v1'||body.distanceUnit!=='yd'||body.speedUnit!=='mph'||!Array.isArray(body.shots)) return null;
-    const data=[];
-    for(const s of body.shots.slice(-1000)){
-      if(!s||!['string','number'].includes(typeof s.id)||String(s.id).length>160) continue;
-      const values=clean(s);
-      if(!Object.keys(values).length) continue;
-      data.push({id:String(s.id),...values,club:typeof s.club==='string'?s.club.slice(0,60):''});
-    }
-    return data;
-  }
-  function buttons(running){
-    $('gcConnect').disabled=running;$('gcStop').hidden=!running;$('gcAddress').disabled=running;
-  }
-  function stop(message='Disconnected. Saved shots are still available.'){
-    serial++;clearTimeout(timer);controller?.abort();controller=null;active=false;endpoint=null;buttons(false);
-    setStatus('idle','Not connected',message);
-  }
-  async function connect(){
-    let input;
-    try{input=getEndpoint($('gcAddress').value);}catch(e){setStatus('error','Check address',e.message);return;}
-    stop();const id=serial;buttons(true);seen=new Set();
-    setStatus('busy','Testing adapter…','Requesting a shot feed from your adapter.');
-    const urls=[input.url];
-    if(!input.explicit){const http=new URL(input.url);http.protocol='http:';urls.push(http);}
-    const outcomes=[];
-    for(const url of urls){
-      try{
-        const r=await read(url,id);if(id!==serial)return;
-        const feed=r.type==='json'?parseFeed(r.body):null;
-        if(feed!==null){
-          endpoint=url;active=true;seen=new Set(feed.map(s=>s.id));
-          setStatus('busy','Feed reachable · waiting for shot','Browser compatible feed responded. Hit a new shot to verify live readings. Existing feed entries are not counted.');
-          timer=setTimeout(()=>poll(id),1000);return;
-        }
-        const shape=r.type==='json'&&r.body&&typeof r.body==='object'? ' · JSON fields: '+Object.keys(r.body).slice(0,10).map(k=>String(k).slice(0,40)).join(', '):'';
-        outcomes.push(url.protocol+' '+r.status+' ('+r.type+')'+shape);
-      }catch(e){
-        if(id!==serial)return;
-        outcomes.push(url.protocol+' request blocked or unavailable');
-      }
-    }
-    if(id!==serial)return;
-    lastReport=outcomes.join('\n');buttons(false);
-    setStatus('error','No compatible shot feed',lastReport+'\nCheck that your adapter is running and allows requests from this site. This test only works with a RatLab adapter.');
-  }
-  async function poll(id){
-    if(id!==serial||!active)return;
-    try{
-      const r=await read(endpoint,id);if(id!==serial)return;
-      const data=r.type==='json'?parseFeed(r.body):null;
-      if(data===null) throw Error('Feed format not recognized');
-      const fresh=[];
-      for(const s of data) if(!seen.has(s.id)){
-        seen.add(s.id);
-        fresh.push({...s,at:Date.now(),key:'wifi:'+endpoint.origin+endpoint.pathname+':'+s.id,source:'WiFi feed'});
-      }
-      if(fresh.length){
-        const res=append(fresh);
-        setStatus('live','Live shot data received',res.saved?'New shot received. Compare these numbers with the GC3 display.':'New shot received, but device storage is unavailable.');
-      }else if($('gcStatus').dataset.state!=='live')setStatus('busy','Feed reachable · waiting for shot','Hit a new shot. No new data received yet.');
-    }catch(e){
-      if(id!==serial)return;
-      stop('The browser readable feed stopped responding. Reconnect to try again.');
-      return;
-    }
-    if(id===serial&&active) timer=setTimeout(()=>poll(id),1200);
-  }
-  function csvRows(text){
-    const rows=[];let row=[],cell='',quoted=false;
-    const source=text.replace(/^\uFEFF/,'');
-    for(let i=0;i<source.length;i++){
-      const c=source[i];
-      if(c==='"'){
-        if(quoted&&source[i+1]==='"'){cell+='"';i++;}
-        else if(quoted||cell==='') quoted=!quoted;
-        else cell+=c;
-      }else if(c===','&&!quoted){row.push(cell);cell='';}
-      else if((c==='\r'||c==='\n')&&!quoted){
-        if(c==='\r'&&source[i+1]==='\n')i++;
-        row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';
-      }else cell+=c;
-    }
-    if(quoted)throw Error('The CSV contains an unfinished quoted field.');
-    row.push(cell);if(row.some(v=>v.trim())) rows.push(row);
-    return rows;
-  }
-  function parseCSV(text){
-    const rows=csvRows(text);
-    let header=-1,map={};
-    for(let i=0;i<Math.min(rows.length,25);i++){
-      const names=rows[i].map(norm),found={};
-      for(const [field,list] of Object.entries(aliases)){
-        const j=names.findIndex(n=>list.includes(n));if(j!==-1) found[field]=j;
-      }
-      if(Object.keys(found).length>=2&&(found.carry!==undefined||found.ballSpeed!==undefined)){
-        header=i;map=found;map.club=names.findIndex(n=>['club','clubname','clubtype'].includes(n));
-        if(names.some(n=>/^(carry|totaldistance|offline|peakheight)(m|meters|metres|ft|feet)$|^(ballspeed|clubspeed|clubheadspeed)(kph|kmh|ms)$/.test(n))) throw Error('Export distances in yards and speeds in mph before importing.');
-        break;
-      }
-    }
-    if(header<0)throw Error('No recognized shot table. Export CSV with carry and/or ball speed, and other shot measurements in yards and mph.');
-    const out=[];
-    for(let i=header+1;i<rows.length;i++){
-      const row=rows[i];
-      if(row.some(v=>/^\s*(average|avg|median|std\.?\s*dev|standard deviation|min|max|total|summary|count)\s*$/i.test(v)))continue;
-      const shot={};
-      for(const k of Object.keys(bounds)) if(map[k]!==undefined)shot[k]=row[map[k]];
-      const values=clean(shot);
-      if(values.carry===undefined&&values.ballSpeed===undefined)continue;
-      out.push({...values,club:map.club>=0?String(row[map.club]||'').slice(0,60):''});
-    }
-    if(!out.length)throw Error('No valid shot rows found.');
-    return out;
-  }
-  async function importFile(){
-    const file=$('gcFile').files[0];if(!file)return;
-    try{
-      if(file.size>5000000)throw Error('Choose a CSV smaller than 5 MB.');
-      const text=await file.text(),data=parseCSV(text);
-      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data)));
-      const key=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-      const at=file.lastModified||Date.now();
-      const rows=data.slice(-maxShots).map((s,i)=>({...s,at,source:'CSV',key:'csv:'+key+':'+(Math.max(0,data.length-maxShots)+i)}));
-      const result=append(rows);
-      $('gcImportMessage').textContent=(result.count?result.count+' shots imported.': 'Already imported.')+(result.saved?'':' Storage unavailable; shots may disappear when the app closes.');
-    }catch(e){$('gcImportMessage').textContent=e.message||'Could not import CSV.';}
-    finally{$('gcFile').value='';}
-  }
-  function enter(){render();GC3Bluetooth.enter();}
-  function leave(){GC3Bluetooth.leave();if(active||$('gcConnect').disabled)stop('Connection stopped when you left the Launch Monitor tab.');}
-  $('gcConnect').addEventListener('click',connect);
-  $('gcStop').addEventListener('click',()=>stop());
-  $('gcFile').addEventListener('change',importFile);
-  $('gcClear').addEventListener('click',()=>{
-    if(!confirm('Clear all saved launch monitor shots on this device?'))return;
-    shots=[];const saved=persist();render();
-    $('gcImportMessage').textContent=saved?'Shot history cleared.':'Could not clear saved storage.';
-  });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();});
-  return {enter,leave};
-})();
-
 /* ---------- Start ---------- */
 // Cloud save: yardages, games, altitude and swing speed
 window.cloud = RLCloud({ file:'rat-lab-golf.json', name:'Rat Lab Caddie', box:'cloudBox', btn:'btn', primary:'primary', toast,
@@ -1785,9 +1280,8 @@ applyTheme();
 decorate();
 applyPin();
 // Clean the ?v= from the address bar after an update
-if(location.search.includes('v=')) history.replaceState(null, '', location.pathname+location.hash);
-if(location.hash==='#gc3') goNow('gc3');
-else if(state.current && state.lastScreen === 'play') goNow('play');
+if(location.search.includes('v=')) history.replaceState(null, '', location.pathname);
+if(state.current && state.lastScreen === 'play') goNow('play');
 else goNow(state.pinned ? 'yardages' : 'home');
 curtainOut();
 // Altitude on? Refresh elevation each time the app opens (you may be at a different course)
