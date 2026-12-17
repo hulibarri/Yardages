@@ -320,6 +320,18 @@
   #gc3 .gc-inline .section-label{margin:0}
   #gc3 .gc-help{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0 0}
   #gc3 .gc-help summary{cursor:pointer;color:var(--text);padding:5px 0}
+  #gc3 [hidden]{display:none!important}
+  #gc3 #blePanel a{color:var(--text);font-weight:700}
+  #gc3 #blePanel .gc-inline{gap:6px;flex-wrap:wrap}
+  #gc3 .gc-test{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line2);border-radius:20px;padding:3px 9px;margin-bottom:8px;font-weight:700}
+  #gc3 #bleReport{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+  #gc3 #bleExport,#gc3 #bleLatest{width:100%;color:var(--text);font:13px/1.5 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);padding:10px;border-radius:10px;overflow-wrap:anywhere;margin-top:10px}
+  #gc3 #bleLatest:empty{display:none}
+  #gc3 #bleNonzero{font-size:13px;color:var(--muted)}
+  #gc3 #bleResult:empty{display:none}
+  #gc3 #bleURL{margin-top:10px}
+  #gc3 #bleReport .btn{letter-spacing:.04em;font-size:13px;padding:9px}
+  #gc3 .gc-adapter>summary{font-size:15px;color:var(--text);cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
@@ -360,19 +372,54 @@
     <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.8" width="40" height="40"></button>
     <h1>Launch Monitor</h1>
   </div>
-  <div class="gc-panel">
-    <div id="gcStatus" class="gc-status" data-state="idle" role="status"><i class="gc-dot"></i><span>Not connected</span></div>
-    <h2 class="gc-title">Foresight GC3</h2>
-    <p class="hint">Connect your iPhone and GC3 to the same WiFi. Find the GC3 IP address in its network settings.</p>
-    <label class="gc-label" for="gcAddress">GC3 IP address or local feed URL</label>
-    <input id="gcAddress" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="192.168.1.25">
+  <div class="gc-panel" id="blePanel">
+    <div class="gc-inline">
+      <h2 class="gc-title">GC3 Bluetooth</h2>
+      <span class="gc-test">Test</span>
+    </div>
+    <div class="gc-status" data-state="idle" role="status" id="bleStatus"><i class="gc-dot"></i><span id="bleState">Checking browser…</span></div>
+    <p class="hint" id="bleHint"></p>
+    <div id="blePhone" hidden>
+      <p class="hint">On iPhone, open this page in <a href="https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener noreferrer">Bluefy</a> to try Bluetooth. You can still import shots here.</p>
+      <div class="gc-buttons"><button type="button" class="btn" id="bleLink">Copy test link</button></div>
+      <input aria-label="Bluetooth test link" readonly id="bleURL" hidden>
+    </div>
+    <div class="gc-buttons" id="bleControls" hidden>
+      <button type="button" class="btn primary" id="bleStart">Listen to GC3</button>
+      <button type="button" class="btn" id="bleStop" hidden>Stop listening</button>
+    </div>
+    <div id="bleReport" hidden>
+      <div class="gc-inline">
+        <strong id="bleCount">0 messages</strong>
+        <span id="bleNonzero"></span>
+      </div>
+      <div id="bleChannels" class="hint"></div>
+      <div id="bleLatest"></div>
+      <div class="gc-buttons">
+        <button type="button" class="btn" id="bleCopy">Copy log</button>
+        <button type="button" class="btn" id="bleReset">Clear log</button>
+      </div>
+      <p class="hint" id="bleResult" role="status"></p>
+      <details class="gc-help" id="bleDetails"><summary>Review messages</summary>
+        <textarea readonly spellcheck="false" id="bleExport" aria-label="Bluetooth log" rows="6"></textarea>
+      </details>
+    </div>
+    <details class="gc-help"><summary>About this test</summary>
+      This checks whether your GC3 sends automatic updates. It doesn't send shot commands or calculate yardage. Messages can include device information. The latest 150 stay in this tab until you clear the log or reload. Review the log before sharing.
+    </details>
+  </div>
+  <details class="gc-panel gc-adapter" id="gcAdapter">
+    <summary>WiFi adapter</summary>
+    <p class="hint">Use this only if you have a separate device that provides a RatLab shot feed. The GC3 hotspot address alone cannot supply that format.</p>
+    <label class="gc-label" for="gcAddress">Local adapter URL</label>
+    <input id="gcAddress" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://192.168.1.25/shots">
     <div class="gc-buttons">
-      <button class="btn primary" id="gcConnect" type="button">Test connection</button>
+      <button class="btn primary" id="gcConnect" type="button">Test adapter</button>
       <button class="btn" id="gcStop" type="button" hidden>Disconnect</button>
     </div>
-    <p class="hint gc-detail" id="gcMessage" aria-live="polite">Direct browser access is experimental. GC3 WiFi works with Foresight apps, but no public browser shot API is documented. No numbers appear until data is received.</p>
-    <details class="gc-help"><summary>Connection help</summary>RatLab sends a read only web request directly from your phone to the entered local address. It cannot use Bluetooth or raw TCP from Safari. A web compatible endpoint must return JSON and permit access from this site; HTTPS may be required. If the test fails, you can import an FSX shot export below.</details>
-  </div>
+    <div id="gcStatus" class="gc-status" style="margin-top:12px" data-state="idle" role="status"><i class="gc-dot"></i><span>Not connected</span></div>
+    <p class="hint gc-detail" id="gcMessage" aria-live="polite">The adapter must serve ratlab-shots-v1 data and allow access from this site.</p>
+  </details>
   <div class="gc-panel gc-big">
     <div class="gc-inline"><span class="section-label">Last shot · carry</span><span class="hint" id="gcShotSource"></span></div>
     <div class="gc-value" id="gcCarry">— <small>yd</small></div>
@@ -557,9 +604,9 @@
 
 <script src="cloud.js?v=2.8"></script>
 <script>
-const APP_VERSION = '2.9';
+const APP_VERSION = '2.9.1';
 const WHATS_NEW = {
-  '2.9': ['Launch Monitor: test GC3 WiFi access and import FSX shot data. Direct browser connectivity is experimental.'],
+  '2.9.1': ['Launch Monitor can now test for GC3 Bluetooth messages in compatible browsers. Shot history still requires an import or an adapter.'],
   '2.8': [
     'Proximity Test: type the yardage you actually hit. The app works out how short or long you were.',
     'Left / Right still works the same way.'
@@ -950,7 +997,7 @@ const SEEN_KEY = 'caddie.seenVersion';
 function maybeWhatsNew(){
   let seen = null; try{ seen = localStorage.getItem(SEEN_KEY); }catch(e){}
   const notes = WHATS_NEW[APP_VERSION];
-  if(seen === APP_VERSION || !notes) return;
+  if(seen === APP_VERSION || !notes || location.hash==='#gc3') return;
   document.getElementById('wnVer').textContent = 'Version ' + APP_VERSION;
   document.getElementById('wnList').innerHTML = notes.map(n => '<li>' + esc(n) + '</li>').join('');
   document.getElementById('whatsNew').classList.add('show');
@@ -1342,6 +1389,137 @@ function statHit(body, cat, mine, shots){
     `<div class="stat-note">${n} shots total.${mine.length > 3 ? ` Last 3 rounds: <b>${Math.round(recent.filter(v=>v<=5).length/recent.length*100)}%</b> inside 5 yds.` : ''}</div>`;
 }
 
+/* GC3 diagnostics. Listen only to the two verified GATT characteristics.
+   A notification is not a shot. Never copy these events into the shot store. */
+const GC3Bluetooth = (() => {
+  const $ = id => document.getElementById(id);
+  const serviceId = '989c7738-be1c-42ad-8966-04b438bc3ec6';
+  const channels = ['01241a02-803d-11e6-ae22-56b6b7499611','7f3612a1-bf80-4768-a2a9-7d9ea6ef979b'];
+  const short = id => id.slice(0,8).toUpperCase();
+  const supported = () => typeof navigator.bluetooth?.requestDevice === 'function';
+  const events = [], counts = [0,0];
+  let current = null, total = 0, nonzero = 0, sequence = 0, renderTimer;
+  function state(mode,title,text){
+    $('bleStatus').dataset.state=mode;
+    $('bleState').textContent=title;
+    $('bleHint').textContent=text;
+  }
+  function enter(){
+    if(current)return;
+    const available=supported();
+    $('blePhone').hidden=available;
+    $('bleControls').hidden=!available;
+    $('bleStart').hidden=false;
+    $('bleStop').hidden=true;
+    if(!available)state('idle','Bluetooth unavailable here','This browser cannot listen to your GC3.');
+    else state('idle','Ready for a test','Disconnect other apps from the GC3, then choose your monitor. This checks for messages only.');
+  }
+  function render(){
+    clearTimeout(renderTimer);renderTimer=null;
+    $('bleReport').hidden=!current&&!total&&!$('bleResult').textContent;
+    $('bleCount').textContent=total+' message'+(total===1?'':'s');
+    $('bleNonzero').textContent=nonzero+' with nonzero data';
+    $('bleChannels').textContent=channels.map((c,i)=>short(c)+' · '+counts[i]).join('   /   ');
+    $('bleCopy').disabled=$('bleReset').disabled=!total;
+    const last=events.at(-1);
+    $('bleLatest').textContent=!last?'':new Date(last.at).toLocaleTimeString()+' · '+short(last.id)+' · '+last.hex.length/2+' bytes · '+
+      (!last.hex?'Empty':/^0+$/.test(last.hex)?'All zeros':last.hex.slice(0,80)+(last.hex.length>80?'…':''));
+    $('bleExport').value=JSON.stringify({type:'GC3 Bluetooth notifications',service:serviceId,total,events},null,2);
+  }
+  function receive(session,i,v){
+    if(session!==current||!v?.buffer)return;
+    const bytes=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
+    const hex=Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
+    events.push({session:session.number,at:new Date().toISOString(),id:channels[i],hex});
+    if(events.length>150)events.shift();
+    counts[i]++;total++;
+    if(bytes.some(b=>b!==0))nonzero++;
+    if(!renderTimer)renderTimer=setTimeout(render,100);
+  }
+  function stop(title='Stopped',message='Listening stopped. Any messages remain here until you clear the log or reload.',mode='idle'){
+    const session=current;if(!session)return;
+    current=null;
+    if(session.ready){
+      const count=total-session.startCount;
+      $('bleResult').textContent=count+' automatic update'+(count===1?'':'s')+' during this connection.';
+    }
+    clearTimeout(session.timeout);
+    for(const [c,listener] of session.handlers)c.removeEventListener('characteristicvaluechanged',listener);
+    const device=session.device;
+    if(device){
+      device.removeEventListener('gattserverdisconnected',session.lost);
+      try{device.gatt.disconnect();}catch{}
+    }
+    $('bleStart').hidden=false;$('bleStop').hidden=true;
+    state(mode,title,message);
+    render();
+  }
+  async function start(){
+    if(current||!supported())return;
+    const session={number:++sequence,handlers:[],lost:()=>{if(current===session)stop('Connection lost','Choose your GC3 again to resume the test.','error');}};
+    current=session;
+    $('bleStart').hidden=true;$('bleStop').hidden=false;
+    $('bleResult').textContent='';
+    session.startCount=total;
+    state('busy','Choose your GC3','Select your own monitor in the Bluetooth window.');
+    try{
+      const device=await navigator.bluetooth.requestDevice({filters:[{services:[serviceId]}],optionalServices:[serviceId]});
+      if(current!==session)return;
+      session.device=device;
+      device.addEventListener('gattserverdisconnected',session.lost);
+      state('busy','Connecting…','Keep the GC3 awake and leave this page open.');
+      session.timeout=setTimeout(()=>{if(current===session)stop('Connection timed out','Close any other app using your GC3, then try again.','error');},25000);
+      const server=await device.gatt.connect();
+      if(current!==session){if(current?.device!==device)device.gatt.disconnect();return;}
+      const service=await server.getPrimaryService(serviceId);
+      const listening=[];
+      for(const [i,id] of channels.entries()){
+        if(current!==session)return;
+        try{
+          const c=await service.getCharacteristic(id);
+          if(current!==session)return;
+          const listener=e=>receive(session,i,e.target.value);
+          c.addEventListener('characteristicvaluechanged',listener);
+          session.handlers.push([c,listener]);
+          await c.startNotifications();
+          listening.push(short(id));
+        }catch{/* A firmware version may expose only one usable channel. */}
+      }
+      if(current!==session)return;
+      clearTimeout(session.timeout);
+      if(!listening.length){stop('No notifications available','The monitor connected but neither entry accepted notifications.','error');return;}
+      session.ready=true;
+      state('busy',listening.length===2?'Listening on both channels':'Listening on '+listening[0]+' only','Wait five seconds, hit one shot, then stop listening. Compare the log with the GC3 screen. Messages alone do not confirm a shot.');
+      render();
+    }catch(error){
+      if(current!==session)return;
+      if(error.name==='NotFoundError'&&!session.device)stop('No device selected','Choose your GC3 when you are ready.');
+      else stop('Could not listen','Check Bluetooth permission and disconnect other apps using your GC3. '+(error.name||''),'error');
+    }
+  }
+  async function copy(text,input){
+    try{await navigator.clipboard.writeText(text);toast('Copied');}
+    catch{
+      input.hidden=false;
+      if(input===$('bleExport'))$('bleDetails').open=true;
+      input.value=text;input.focus();input.select();input.setSelectionRange(0,text.length);
+      toast('Select Copy to finish');
+    }
+  }
+  $('bleLink').addEventListener('click',()=>copy(location.origin+location.pathname+'#gc3',$('bleURL')));
+  $('bleStart').addEventListener('click',start);
+  $('bleStop').addEventListener('click',()=>stop());
+  $('bleCopy').addEventListener('click',()=>{render();copy($('bleExport').value,$('bleExport'));});
+  $('bleReset').addEventListener('click',()=>{
+    if(!confirm('Clear the Bluetooth log? Saved shots will stay on this device.'))return;
+    if(current)current.startCount=0;
+    $('bleResult').textContent='';
+    total=nonzero=0;events.length=0;counts.fill(0);render();
+  });
+  window.addEventListener('pagehide',()=>stop());
+  return {enter,leave:()=>stop()};
+})();
+
 /* ---------- Launch monitor (local only) ---------- */
 const GC3 = (() => {
   const $ = id => document.getElementById(id);
@@ -1427,7 +1605,7 @@ const GC3 = (() => {
   // Only user-specified private network addresses; never scan a LAN or send to a cloud proxy.
   function getEndpoint(raw){
     const text=raw.trim();
-    if(!text) throw Error('Enter your GC3 IP address first.');
+    if(!text) throw Error('Enter a local adapter URL first.');
     const explicit=/^https?:\/\//i.test(text);
     if(!explicit && !/^\d{1,3}(\.\d{1,3}){3}(?::\d+)?(?:\/[^\s]*)?$/.test(text)) throw Error('Enter a private IPv4 address or an HTTP(S) local URL.');
     const u=new URL(explicit?text:'https://'+text);
@@ -1475,7 +1653,7 @@ const GC3 = (() => {
     let input;
     try{input=getEndpoint($('gcAddress').value);}catch(e){setStatus('error','Check address',e.message);return;}
     stop();const id=serial;buttons(true);seen=new Set();
-    setStatus('busy','Testing WiFi…','Checking the address from this device. This does not change any GC3 settings.');
+    setStatus('busy','Testing adapter…','Requesting a shot feed from your adapter.');
     const urls=[input.url];
     if(!input.explicit){const http=new URL(input.url);http.protocol='http:';urls.push(http);}
     const outcomes=[];
@@ -1497,7 +1675,7 @@ const GC3 = (() => {
     }
     if(id!==serial)return;
     lastReport=outcomes.join('\n');buttons(false);
-    setStatus('error','No compatible shot feed',lastReport+'\nYour browser could not read a supported shot endpoint. This does not prove the GC3 is offline. Safari may block local HTTP, or the GC3 may require its native Foresight protocol.');
+    setStatus('error','No compatible shot feed',lastReport+'\nCheck that your adapter is running and allows requests from this site. This test only works with a RatLab adapter.');
   }
   async function poll(id){
     if(id!==serial||!active)return;
@@ -1582,8 +1760,8 @@ const GC3 = (() => {
     }catch(e){$('gcImportMessage').textContent=e.message||'Could not import CSV.';}
     finally{$('gcFile').value='';}
   }
-  function enter(){render();}
-  function leave(){if(active||$('gcConnect').disabled)stop('Connection stopped when you left the Launch Monitor tab.');}
+  function enter(){render();GC3Bluetooth.enter();}
+  function leave(){GC3Bluetooth.leave();if(active||$('gcConnect').disabled)stop('Connection stopped when you left the Launch Monitor tab.');}
   $('gcConnect').addEventListener('click',connect);
   $('gcStop').addEventListener('click',()=>stop());
   $('gcFile').addEventListener('change',importFile);
@@ -1607,8 +1785,9 @@ applyTheme();
 decorate();
 applyPin();
 // Clean the ?v= from the address bar after an update
-if(location.search.includes('v=')) history.replaceState(null, '', location.pathname);
-if(state.current && state.lastScreen === 'play') goNow('play');
+if(location.search.includes('v=')) history.replaceState(null, '', location.pathname+location.hash);
+if(location.hash==='#gc3') goNow('gc3');
+else if(state.current && state.lastScreen === 'play') goNow('play');
 else goNow(state.pinned ? 'yardages' : 'home');
 curtainOut();
 // Altitude on? Refresh elevation each time the app opens (you may be at a different course)
