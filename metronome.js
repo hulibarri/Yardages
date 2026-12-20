@@ -18,12 +18,15 @@ const metroPlayer = (() => {
     u32(24, rate); u32(28, rate * 2); u16(32, 2); u16(34, 16);
     tag(36, 'data'); u32(40, dataBytes);
 
-    // A short wooden click with a soft attack and no accented beats.
+    // Hold the click for 10 ms, then fade smoothly to silence. This adds
+    // energy without clipping the peak or changing the pitch or beat length.
     const click = new Int16Array(rate * .06);
     for(let i=0; i<click.length; i++){
       const t = i / rate, phase = 2 * Math.PI * t;
       const tone = .72 * Math.sin(phase * 1040) + .28 * Math.sin(phase * 1740);
-      click[i] = 30000 * Math.min(1, i / 12) * Math.exp(-120 * t) * tone;
+      const fade = Math.max(0, (t - .010) / .050);
+      const envelope = Math.min(1, i / 12) * (.5 + .5 * Math.cos(Math.PI * fade));
+      click[i] = 29000 * envelope * tone;
     }
     const pcm = new DataView(new ArrayBuffer(samples * 2));
     for(let beat=0; beat<tempo; beat++){
