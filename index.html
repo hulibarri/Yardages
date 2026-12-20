@@ -121,6 +121,48 @@
   .cream .tagline::after{content:'';flex:1;height:1.5px;background:var(--ink)}
   .cream .tagline i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
   @media(min-width:760px){.hero .home-title{padding-bottom:110px}.hero-drip{height:110px}}
+  @media(max-width:759px) and (max-height:880px){
+    .home-title .logo{width:clamp(140px,26svh,220px)}
+    .cream .menu-btn{height:72px;margin-bottom:12px}
+  }
+
+  /* Metronome */
+  .metro-row{position:relative}
+  #metroStatus{display:block;font:600 12px Inter,sans-serif;color:var(--muted);text-transform:none}
+  #metroStatus:not(:empty){margin-top:3px}
+  #metroQuickStop{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    background:var(--ink);width:44px;height:44px;border-radius:50%}
+  #metroQuickStop::before{content:'';display:block;margin:auto;width:14px;height:14px;border-radius:3px;background:var(--accent)}
+  #metronomeMenu.running{padding-right:62px}
+  #metronomeMenu.running .chev{display:none}
+  @media(max-width:370px){
+    .cream .menu-btn{gap:10px;padding-left:10px}
+    .menu-btn .t{font-size:16px}
+    .cream .menu-btn .ic{width:46px;height:46px}
+  }
+  .metro-panel{max-width:460px;text-align:center;margin:clamp(12px,5vh,60px) auto 0;padding:0 8px}
+  .metro-panel button{touch-action:manipulation}
+  .metro-dial{display:block;width:min(100%,44vh);margin:0 auto 18px;overflow:visible}
+  .metro-readout{display:flex;gap:4px;align-items:center;justify-content:space-between}
+  .metro-readout button{width:clamp(48px,14vw,64px);height:clamp(48px,14vw,64px);font-size:30px;
+    border-radius:50%;background:var(--card2);border-color:var(--line2)}
+  .metro-readout button:disabled{opacity:.4}
+  .metro-readout output{font:800 clamp(68px,21vw,96px)/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+  .metro-readout small{display:block;font:700 14px var(--display);letter-spacing:.2em;color:var(--muted);margin-top:6px}
+  #metroRange{margin:16px 0 22px;padding:0;accent-color:var(--accent);height:44px;cursor:pointer;background:none;border:none}
+  #metroToggle{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;font-size:19px;font-weight:800;
+    height:64px;border-radius:999px}
+  #metroToggle::before{content:'';width:17px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+  #metroToggle.running{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  #metroToggle.running::before{clip-path:none;border-radius:3px;background:var(--accent)}
+  #metroReset{color:var(--text);font-weight:600;padding:14px;min-height:48px;margin-top:8px}
+  #metroError{color:var(--danger)}
+  #camera{position:fixed;inset:0;max-width:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #camera::after{display:none}
+  #camera iframe{display:none;width:100%;height:100%;border:0}
+  #camera iframe.ready{display:block}
+  #camera .bar{padding:12px 16px}
+  #camera iframe.ready + .bar{display:none}
 
   /* Liquid curtain for page changes, with the RatLab rat riding it */
   .curtain{position:fixed;left:0;right:0;top:0;height:100vh;z-index:70;pointer-events:none;transform:translateY(-120%);visibility:hidden}
@@ -313,6 +355,13 @@
   <button class="menu-btn" onclick="go('games')">
     <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><span class="t">Games</span><span class="chev">›</span>
   </button>
+  <div class="metro-row">
+    <button class="menu-btn" id="metronomeMenu" onclick="go('metronome')">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21 9 3h5l1.5 5.5M17 14l2 7H4M11 17l9-13M5 17h13"/><path d="m14 9 4 3" style="stroke:var(--accent);stroke-width:3"/></svg></span>
+      <span class="t">Metronome<small id="metroStatus"></small></span><span class="chev" aria-hidden="true">›</span>
+    </button>
+    <button id="metroQuickStop" aria-label="Stop metronome" hidden></button>
+  </div>
   <button class="menu-btn" onclick="openCamera()">
     <span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.2"/><path d="M15.5 10.5l6-3.2v9.4l-6-3.2"/><circle cx="7" cy="10.5" r="1"/></svg></span><span class="t">Camera</span><span class="chev">›</span>
   </button>
@@ -320,6 +369,43 @@
     <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="t">Settings</span><span class="chev">›</span>
   </button>
   </div></div>
+</section>
+
+<!-- The audio lives outside the screens so navigation never unloads the beat. -->
+<audio id="metroAudio" loop playsinline></audio>
+<section class="screen" id="metronome">
+  <div class="bar">
+    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.8" width="40" height="40"></button>
+    <h1>Metronome</h1>
+  </div>
+  <div class="metro-panel">
+    <svg class="metro-dial" viewBox="0 0 320 148" aria-hidden="true">
+      <path d="M52.6 70 A124 124 0 0 1 267.4 70" fill="none" stroke="var(--line2)" stroke-width="2"/>
+      <g id="metroTicks" stroke="var(--muted)" stroke-linecap="round" stroke-width="2"></g>
+      <g id="metroArm">
+        <path d="M160 132V30" stroke="var(--cream)" stroke-width="5" stroke-linecap="round"/>
+        <rect x="148" y="53" width="24" height="16" rx="4" fill="var(--accent)"/>
+      </g>
+      <circle cx="160" cy="132" r="12" fill="var(--card)" stroke="var(--cream)" stroke-width="4"/>
+      <circle cx="160" cy="132" r="4" fill="var(--accent)"/>
+    </svg>
+    <div class="metro-readout">
+      <button class="iconbtn" id="metroLess" aria-label="Decrease tempo by 1 BPM">−</button>
+      <div><output id="metroValue" for="metroRange"></output><small>BPM</small></div>
+      <button class="iconbtn" id="metroMore" aria-label="Increase tempo by 1 BPM">+</button>
+    </div>
+    <input type="range" id="metroRange" min="40" max="200" step="1" value="78" aria-label="Tempo in beats per minute">
+    <button class="btn primary" id="metroToggle">Start</button>
+    <p id="metroError" role="alert" hidden></p>
+    <p class="hint">The beat keeps playing on other Caddie screens.</p>
+    <button id="metroReset" hidden>Reset to 78 BPM</button>
+  </div>
+</section>
+<section class="screen" id="camera">
+  <div class="bar">
+    <button class="iconbtn homebtn" onclick="go('home')" aria-label="Home"><img alt="" src="art/brand/caddie-badge.webp?v=2.8" width="40" height="40"></button>
+    <span id="cameraStatus" role="status">Opening Camera…</span>
+  </div>
 </section>
 
 <!-- YARDAGES VIEW -->
@@ -486,9 +572,13 @@
 </div>
 
 <script src="cloud.js?v=2.8"></script>
+<script src="metronome.js?v=2.10"></script>
 <script>
-const APP_VERSION = '2.9.3';
+const APP_VERSION = '2.10';
 const WHATS_NEW = {
+  '2.10': [
+    'Try Metronome on the home screen. It starts at 78 BPM and keeps playing while you use other Caddie screens, including Camera.'
+  ],
   '2.9.3': [
     'Camera now fills the whole screen, with see-through controls floating on top.'
   ],
@@ -556,6 +646,7 @@ function toast(msg){
 
 /* ---------- Navigation ---------- */
 function goNow(id, keep){
+  if(curScreen === 'camera') document.querySelector('#camera iframe')?.remove();
   state.lastScreen = id; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
   document.body.classList.toggle('home-bg', id === 'home');
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
@@ -564,7 +655,9 @@ function goNow(id, keep){
   if(id === 'games') renderGames();
   if(id === 'play') renderPlay();
   if(id === 'history') renderHistory();
+  if(id === 'camera') mountCamera();
   curScreen = id;
+  if(typeof metroPlayer !== 'undefined') metroPlayer.updateMotion();
   pauseHidden();
   window.scrollTo(0,0);
 }
@@ -665,10 +758,27 @@ function go(id, keep){
   curtainTo(() => goNow(id, keep));
 }
 function openCamera(){
+  if(!document.getElementById('metroAudio').paused) return go('camera');
   const url = 'swing.html?v=' + APP_VERSION;
   if(!MOTION()) return location.replace(url);
   try{ sessionStorage.setItem('rlcCurtain', '1'); }catch(e){}
   curtainTo(() => location.replace(url), true);
+}
+
+// A full page navigation would unload the player. Keep Camera in the same
+// tab when practicing to a beat, and release its stream when leaving.
+function mountCamera(){
+  const frame = document.createElement('iframe');
+  const status = document.getElementById('cameraStatus');
+  status.textContent = 'Opening Camera…';
+  frame.title = 'Camera';
+  frame.allow = 'camera';
+  frame.src = 'swing.html?v=' + APP_VERSION;
+  frame.onload = () => {
+    if(frame.contentDocument && typeof frame.contentWindow.rlHome === 'function') frame.className = 'ready';
+    else status.textContent = 'Camera couldn’t load. Tap the logo to go home.';
+  };
+  document.getElementById('camera').prepend(frame);
 }
 
 function doneEditing(){ saveNow(false); go('yardages'); }

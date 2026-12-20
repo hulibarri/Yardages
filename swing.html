@@ -233,6 +233,7 @@
     shapes = []; setMode('camera');
   }
   function stopStream(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+  window.addEventListener('pagehide', stopStream);
 
   function pickMime(){
     const opts = ['video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
@@ -656,6 +657,7 @@
     a.onfinish = () => { a.cancel(); c.classList.remove('run'); };
   }
   window.rlHome = function(){
+    if(window.frameElement?.parentElement?.id === 'camera') return window.parent.go('home');
     if(!motion()) return location.replace('index.html');
     try{ sessionStorage.setItem('rlcCurtain', '1'); }catch(e){}
     c.classList.add('run');
